@@ -73,7 +73,11 @@ def cmd_tokens(a) -> None:
     from indic_whisper_mlx.tokens import measure
 
     lang = languages.get(a.language)
-    print(json.dumps(measure(lang, config.RESULTS / lang.name / "tokens.json"), indent=2))
+    result = measure(lang, config.RESULTS / lang.name / "tokens.json")
+    print(json.dumps(result, indent=2))
+    if not result["ok"]:
+        raise SystemExit(f"set tokens_per_second for {lang.name} in languages.py to at least "
+                         f"{result['suggested_tokens_per_second']}, then run this again")
 
 
 def bench_target(a) -> tuple[languages.Language, str, str | None, str]:
@@ -90,6 +94,8 @@ def cmd_bench(a) -> None:
     from indic_whisper_mlx.bench import run
 
     lang, model, revision, name = bench_target(a)
+    if a.pad and not a.out:
+        raise SystemExit("--pad needs --out: a padded run must not take the stable run's name")
     ids = read_ids(sample_file(lang) if a.sample else a.ids)
     if a.out:
         out = Path(a.out)

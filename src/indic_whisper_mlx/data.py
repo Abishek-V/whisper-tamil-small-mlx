@@ -1,8 +1,8 @@
 """AI4Bharat IndicVoices (CC BY 4.0), validation split of one language.
 
 The dataset is gated on Hugging Face: accept its terms there and log in (`hf auth login`)
-before the first download. Validation split sizes at the pinned revision: Tamil 478 MB,
-Hindi 518 MB, Telugu 345 MB, Kannada 425 MB, Gujarati 334 MB.
+before the first download. Validation split sizes at the pinned revision (decimal MB):
+Tamil 478 MB (456 MiB), Hindi 518 MB, Telugu 345 MB, Kannada 425 MB, Gujarati 334 MB.
 """
 
 from __future__ import annotations

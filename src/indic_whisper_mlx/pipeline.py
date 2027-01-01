@@ -66,22 +66,43 @@ def speed_runs(spec: ModelSpec) -> list[str]:
 
 
 def speed_session(lang: Language, session: str, runs: list[str]) -> None:
-    """Time `runs` one after another on the 500-clip sample, into speed/<session>/."""
+    """Time `runs` one after another on the 500-clip sample, into speed/<session>/.
+
+    A session is one sitting: its run list is fixed in session.json when it starts, and a
+    finished session can't be extended (start a new one instead). A run interrupted halfway
+    is started again from scratch, so no run's timing spans two processes. Resuming an
+    interrupted session on another day is refused unless `allow_resume` (the ratios would mix
+    days)."""
     from indic_whisper_mlx.report import parse_run
 
     folder = config.RESULTS / lang.name / "speed" / session
     ids = sample_ids(lang)
     if not ids:
         raise SystemExit(f"no sample yet: run `iwm sample {lang.name}` first")
+    manifest = folder / "session.json"
+    today = datetime.now().date().isoformat()
+    if manifest.exists():
+        m = json.loads(manifest.read_text())
+        if m["runs"] != runs:
+            raise SystemExit(f"speed session {session} was started with runs {m['runs']}; "
+                             "start a new session for a different list")
+        if m["date"] != today:
+            raise SystemExit(f"speed session {session} started on {m['date']}; timings from "
+                             "different days can't be compared: start a new session")
+    else:
+        folder.mkdir(parents=True, exist_ok=True)
+        manifest.write_text(json.dumps({"runs": runs, "date": today,
+                                        "started": datetime.now().isoformat(timespec="seconds"),
+                                        "clips": len(ids)}, indent=2))
     specs = config.specs_for(lang.name)
     for name in runs:
         out = folder / f"{name}.jsonl"
         if complete(out, ids):
             continue
+        for p in (out, out.with_suffix(".meta.json")):  # never resume a timed run
+            p.unlink(missing_ok=True)
         if name.endswith("-pytorch-fp32"):
-            spec = specs[name.split("-")[0]]
-            if out.exists():  # a timed run must not span two processes: start it again
-                out.unlink()
+            spec = specs[name.removesuffix("-pytorch-fp32")]
             iwm("parity", spec.key, "--warmup", "--out", str(out))
             continue
         model, variant, decode = parse_run(name)
@@ -110,7 +131,8 @@ def steps(spec: ModelSpec, with_speed: bool = True) -> list[tuple[str, Callable[
                                         for v in config.QUANTISED),
                 lambda: iwm("quantize", key)))
     out.append(("sample", lambda: bool(sample_ids(lang)), lambda: iwm("sample", lang.name)))
-    out.append(("tokens", lambda: (res / "tokens.json").exists(),
+    out.append(("tokens", lambda: (res / "tokens.json").exists()
+                and json.loads((res / "tokens.json").read_text())["ok"],
                 lambda: iwm("tokens", lang.name)))
     for v in config.VARIANTS:
         path = res / "clips" / f"{spec.run_name(v)}.jsonl"
@@ -130,8 +152,13 @@ def steps(spec: ModelSpec, with_speed: bool = True) -> list[tuple[str, Callable[
                 lambda: iwm("bench", key, "--decode", "default", "--sample")))
     if with_speed:
         folder = res / "speed" / spec.size
-        out.append(("speed", lambda: all(complete(folder / f"{r}.jsonl", sample_ids(lang))
-                                         for r in speed_runs(spec)),
+
+        def speed_done() -> bool:  # a finished session counts, whatever exists since
+            m = folder / "session.json"
+            return m.exists() and all(complete(folder / f"{r}.jsonl", sample_ids(lang))
+                                      for r in json.loads(m.read_text())["runs"])
+
+        out.append(("speed", speed_done,
                     lambda: iwm("speed", lang.name, *speed_runs(spec), "--session", spec.size)))
     out.append(("score", lambda: False, lambda: iwm("score", lang.name)))
     if spec.release:

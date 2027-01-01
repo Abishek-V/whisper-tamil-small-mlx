@@ -132,8 +132,8 @@ def settings(path: Path, decode: str, pad: bool, lang: Language) -> dict:
         "weights_sha256": sha256(path / "weights.safetensors"),
         "config": json.loads((path / "config.json").read_text()),
         "decode": decode,
-        "decode_options_10s": decode_options(decode, 10.0),
-        "decode_options_30s": decode_options(decode, 30.0),
+        "decode_options_10s": decode_options(decode, 10.0, lang.tokens_per_second),
+        "decode_options_30s": decode_options(decode, 30.0, lang.tokens_per_second),
         "pad_to_30s": pad,
         "language": lang.code,
         "mlx-whisper": metadata.version("mlx-whisper"),
@@ -146,6 +146,9 @@ def run(model: str, decode: str, out: Path, lang: Language, ids: list[str] | Non
     import mlx_whisper
     from mlx_whisper.transcribe import ModelHolder
 
+    if lang.tokens_per_second is None:
+        raise SystemExit(f"{lang.display}: the token cap is not set yet. Run `iwm tokens "
+                         f"{lang.name}` and set tokens_per_second in languages.py.")
     path = resolve(model, revision)
     out.parent.mkdir(parents=True, exist_ok=True)
     meta_path = out.with_suffix(".meta.json")
@@ -173,7 +176,7 @@ def run(model: str, decode: str, out: Path, lang: Language, ids: list[str] | Non
                "transcribe_seconds": 0.0}
 
     def transcribe(audio, seconds: float, **override):
-        options = decode_options(decode, seconds) | override
+        options = decode_options(decode, seconds, lang.tokens_per_second) | override
         return mlx_whisper.transcribe(pad_audio(audio) if pad else audio,
                                       path_or_hf_repo=str(path), language=lang.code,
                                       verbose=None, **options)

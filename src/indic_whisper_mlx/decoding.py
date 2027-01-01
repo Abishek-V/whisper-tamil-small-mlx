@@ -32,16 +32,17 @@ MAX_SAMPLE_LEN = 448 - 3
 MLX_DEFAULT_SAMPLE_LEN = 448 // 2  # what mlx-whisper uses when sample_len is not given
 
 
-def sample_len(seconds: float) -> int:
-    """Most tokens a decode of `seconds` of audio may produce."""
-    return min(MAX_SAMPLE_LEN, int(TOKENS_BASE + TOKENS_PER_SECOND * min(seconds, 30.0)))
+def sample_len(seconds: float, per_second: int = TOKENS_PER_SECOND) -> int:
+    """Most tokens a decode of `seconds` of audio may produce (`per_second`: the language's
+    slope, Language.tokens_per_second)."""
+    return min(MAX_SAMPLE_LEN, int(TOKENS_BASE + per_second * min(seconds, 30.0)))
 
 
-def decode_options(preset: str, seconds: float) -> dict:
+def decode_options(preset: str, seconds: float, per_second: int = TOKENS_PER_SECOND) -> dict:
     """Keyword arguments for mlx_whisper.transcribe() for `preset` and a clip of `seconds`."""
     options = dict(PRESETS[preset])
     if options.get("temperature") == 0.0:
-        options["sample_len"] = sample_len(seconds)
+        options["sample_len"] = sample_len(seconds, per_second)
     return options
 
 

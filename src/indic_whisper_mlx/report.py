@@ -36,15 +36,28 @@ from indic_whisper_mlx.score import (
 GATE_POINTS = 0.5  # fixed before testing: at most +0.5 WER points against float16
 
 
+DECODES = ("stable", "default")
+
+
 def parse_run(name: str) -> tuple[str, str | None, str]:
-    """(model, variant, decode) of a run name: "small-8bit-stable" -> ("small", "8bit",
-    "stable"); "turbo-stable" -> ("turbo", None, "stable")."""
-    parts = name.split("-")
-    if len(parts) == 3 and parts[1] in config.VARIANTS:
-        return parts[0], parts[1], parts[2]
-    if len(parts) == 2:
-        return parts[0], None, parts[1]
-    raise ValueError(f"unrecognised run name {name!r}")
+    """(model, variant, decode) of a run name, read from the right so a size may contain a
+    hyphen: "small-8bit-stable" -> ("small", "8bit", "stable"); "large-v2-fp16-default" ->
+    ("large-v2", "fp16", "default"); "turbo-stable" -> ("turbo", None, "stable")."""
+    head, _, decode = name.rpartition("-")
+    if not head or decode not in DECODES:
+        raise ValueError(f"unrecognised run name {name!r}")
+    model, _, variant = head.rpartition("-")
+    if model and variant in config.VARIANTS:
+        return model, variant, decode
+    return head, None, decode
+
+
+def known_run(name: str) -> bool:
+    try:
+        parse_run(name)
+        return True
+    except ValueError:
+        return False
 
 
 def counterpart(name: str, decode: str = "stable") -> str:
@@ -135,6 +148,9 @@ def build(lang: Language, results: Path | None = None, require_full: bool = True
                      "gate_points": GATE_POINTS, "runs": {}, "skipped": {}}
     runs: dict[str, dict] = {}
     for path in sorted(clips_dir.glob("*.jsonl")):
+        if not known_run(path.stem):
+            summary["skipped"][path.stem] = "not a run name (<size>-<variant>-<decode>)"
+            continue
         run = load_run(path)
         if require_full and any(i not in run for i in all_ids):
             summary["skipped"][path.stem] = f"incomplete: {len(run)}/{len(all_ids)} clips"
@@ -156,7 +172,7 @@ def build(lang: Language, results: Path | None = None, require_full: bool = True
             for k in ("wer", "cer", "wer_verbatim")}
         summary["runs"][name] = s
 
-    sizes = [n.split("-")[0] for n in rows if n.endswith("-fp16-stable")]
+    sizes = [n.removesuffix("-fp16-stable") for n in rows if n.endswith("-fp16-stable")]
     summary["gate"] = {}
     for size in sizes:
         base_name = f"{size}-fp16-stable"
@@ -208,7 +224,7 @@ def parity(results: Path, meta: list[dict], lang: Language, runs: dict) -> dict:
     """The original PyTorch checkpoint against the MLX float16 conversion, per size."""
     out = {}
     for path in sorted((results / "parity").glob("*-pytorch-fp32.jsonl")):
-        size = path.stem.split("-")[0]
+        size = path.stem.removesuffix("-pytorch-fp32")
         mx_run = runs.get(f"{size}-fp16-stable")
         if mx_run is None:
             continue
@@ -245,6 +261,8 @@ def sample_runs(results: Path, meta: list[dict], lang: Language, runs: dict) -> 
     out = {}
     for path in sorted((results / "sample500").glob("*.jsonl")):
         name = path.stem
+        if not known_run(name):
+            continue
         base_name = counterpart(name)
         if base_name not in runs:
             continue
@@ -279,10 +297,15 @@ def speed_sessions(results: Path, meta: list[dict], lang: Language, runs: dict) 
     out = {}
     for session in sorted(p for p in (results / "speed").glob("*") if p.is_dir()):
         loaded = {p.stem: load_run(p) for p in sorted(session.glob("*.jsonl"))}
+        loaded = {k: v for k, v in loaded.items() if v}  # an empty file: nothing to time
         if not loaded:
             continue
         ids = [m["id"] for m in meta if all(m["id"] in r for r in loaded.values())]
-        entry: dict = {"clips": len(ids), "runs": {}, "time_ratio": {}}
+        if not ids:
+            continue
+        manifest = session / "session.json"
+        entry: dict = {"clips": len(ids), "runs": {}, "time_ratio": {},
+                       "manifest": json.loads(manifest.read_text()) if manifest.exists() else {}}
         for name, run in loaded.items():
             t = timing(run, ids)
             m = json.loads(session.joinpath(f"{name}.meta.json").read_text()) \
@@ -307,8 +330,8 @@ def speed_sessions(results: Path, meta: list[dict], lang: Language, runs: dict) 
                 for b in loaded if b != a}
         # Same text as the MLX float16 run of the same size (for the original: parity again).
         for name in loaded:
-            if "pytorch" in name:
-                mx_name = f"{name.split('-')[0]}-fp16-stable"
+            if name.endswith("-pytorch-fp32"):
+                mx_name = f"{name.removesuffix('-pytorch-fp32')}-fp16-stable"
                 if mx_name in loaded:
                     entry["runs"][name]["identical_text_to_mlx_fp16"] = sum(
                         loaded[name][i]["text"] == loaded[mx_name][i]["text"] for i in ids)

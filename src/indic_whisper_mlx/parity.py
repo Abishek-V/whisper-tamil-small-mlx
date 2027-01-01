@@ -64,6 +64,8 @@ def run(spec: ModelSpec, ids: list[str], out: Path, device: str | None = None,
     import torch
 
     lang = spec.language
+    if lang.tokens_per_second is None:
+        raise SystemExit(f"{lang.display}: the token cap is not set yet (iwm tokens).")
     device = device or ("mps" if torch.backends.mps.is_available() else "cpu")
     model, tokenizer = load_original(spec, device)
     eos = tokenizer.eos_token_id
@@ -83,19 +85,22 @@ def run(spec: ModelSpec, ids: list[str], out: Path, device: str | None = None,
     def generate(audio, cap):
         feats = torch.from_numpy(mlx_features(audio, pad, n_mels)[None].copy()).to(device)
         with torch.no_grad():
-            output = model.generate(
+            return model.generate(
                 feats, language=lang.code, task="transcribe", do_sample=False, num_beams=1,
                 return_timestamps=True, max_new_tokens=cap, return_segments=True,
                 temperature=0.0, no_speech_threshold=0.6, logprob_threshold=-1.0,
             )
+
+    def sample_memory():
         if device == "mps":
             mem["current"] = max(mem["current"], torch.mps.current_allocated_memory())
             mem["driver"] = max(mem["driver"], torch.mps.driver_allocated_memory())
-        return output
 
     if warmup and todo:  # for timing: one untimed clip first (MPS kernels, allocator)
         clip = next(iter_clips(lang, todo[:1]))
-        generate(clip["audio"], sample_len(len(clip["audio"]) / SAMPLE_RATE))
+        generate(clip["audio"], sample_len(len(clip["audio"]) / SAMPLE_RATE,
+                                           lang.tokens_per_second))
+        sample_memory()
         gc.collect()
         if device == "mps":
             torch.mps.empty_cache()
@@ -106,12 +111,13 @@ def run(spec: ModelSpec, ids: list[str], out: Path, device: str | None = None,
     with open(out, "a") as f:
         for clip in iter_clips(lang, todo):
             seconds = len(clip["audio"]) / SAMPLE_RATE
-            cap = sample_len(seconds)
+            cap = sample_len(seconds, lang.tokens_per_second)
             t0 = time.perf_counter()
             output = generate(clip["audio"], cap)
             sequence = output["sequences"][0].tolist()
             text = tokenizer.decode(sequence, skip_special_tokens=True).strip()
             elapsed = time.perf_counter() - t0
+            sample_memory()  # after the timed region
             totals["transcribe_seconds"] += elapsed
             totals["audio_seconds"] += seconds
             # One decode per 30 s window; segments of the same window share its result.
