@@ -16,6 +16,10 @@ It is the smaller sibling of [{other[repo_id]}](https://huggingface.co/{other[re
 {fp16[weights_gb]:.2f} GB against {other[run][weights_gb]:.2f} GB, and {speed[other16_over_fp16]:.1f}×
 as fast, with more errors.
 
+**Hear it first:** [listen to it next to the medium model and whisper-large-v3-turbo on 40 Tamil
+clips](https://huggingface.co/spaces/abysss2/whisper-tamil-mlx-showcase), or [try it live on your
+Mac](https://github.com/Abishek-V/whisper-tamil-mlx-showcase#try-it-on-your-mac).
+
 ## why
 - **It matches the original, and runs faster.** On {parity[clips]} test clips it gave the same
   transcript as the original on {parity[identical_outputs]}, with the same accuracy (WER
