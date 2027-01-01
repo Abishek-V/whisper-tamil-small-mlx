@@ -11,4 +11,6 @@ licence = "apache-2.0"
 base = "openai/whisper-small"
 base_revision = "973afd24965f72e36ca33b3055d56a652f456b4d"
 release_name = "whisper-tamil-small-mlx"
+training_data = "IISc-MILE Tamil, ULCA, Shrutilipi, Microsoft Speech Corpus (Indian Languages), FLEURS (train and dev) and Babel"
+original_scores = "WER 9.11 on FLEURS and 7.95 on Common Voice 11"
 compare_with = ["medium", "turbo"]

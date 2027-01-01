@@ -43,6 +43,8 @@ class ModelSpec:
     weights_file: str = "pytorch_model.bin"
     release: bool = True  # False: already published elsewhere (e.g. Tamil medium)
     date_override: str = ""  # a written reason to accept a source changed in 2024 or later
+    training_data: str = ""  # as listed on the original card, for the credits
+    original_scores: str = ""  # what the original card reports (not headlined: contaminated)
     extra: dict = field(default_factory=dict)
 
     def model_dir(self, variant: str = "fp16") -> Path:

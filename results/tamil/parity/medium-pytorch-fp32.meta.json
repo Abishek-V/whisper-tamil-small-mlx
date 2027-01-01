@@ -1,0 +1,14 @@
+{
+  "model": "vasista22/whisper-tamil-medium@f50aae83b70d1262635aabb869cb0a9ac0a3b8dd",
+  "framework": "transformers",
+  "dtype": "float32",
+  "generation_config": "openai/whisper-medium@abdf7c39ab9d0397620ccaea8974cc764cd0953e",
+  "input": "mlx-whisper log-mel",
+  "pad_to_30s": false,
+  "device": "mps",
+  "started": "2026-12-24T04:03:08+00:00",
+  "finished": "2026-12-24T04:38:49+00:00",
+  "clips": 500,
+  "torch": "2.16.0",
+  "transformers": "5.27.1"
+}

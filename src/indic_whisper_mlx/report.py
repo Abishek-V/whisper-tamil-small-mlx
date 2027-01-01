@@ -209,6 +209,7 @@ def build(lang: Language, results: Path | None = None, require_full: bool = True
                 f"{s}-fp16-stable": script_only(rows[f"{s}-fp16-stable"], rows[name])
                 for s in sizes}
 
+    summary["dataset"] = dataset_facts(meta)
     summary["parity"] = parity(results, meta, lang, runs)
     summary["sample500"] = sample_runs(results, meta, lang, runs)
     summary["speed"] = speed_sessions(results, meta, lang, runs)
@@ -218,6 +219,19 @@ def build(lang: Language, results: Path | None = None, require_full: bool = True
     (results / "report.md").write_text(render(summary, lang))
     print(f"wrote {results / 'summary.json'} and {results / 'report.md'}")
     return summary
+
+
+def dataset_facts(meta: list[dict]) -> dict:
+    """Who is in the split, for the cards (clip counts and shares of clips)."""
+    def share(key: str, value: str) -> float | None:
+        vals = [m.get(key) for m in meta if m.get(key) is not None]
+        return round(100 * sum(v == value for v in vals) / len(vals), 1) if vals else None
+
+    return {"clips": len(meta), "speakers": len({m["speaker_id"] for m in meta}),
+            "districts": len({m["district"] for m in meta if m.get("district")}),
+            "rural_clip_pct": share("area", "Rural"),
+            "female_clip_pct": share("gender", "Female"),
+            "audio_hours": round(sum(m["duration"] for m in meta) / 3600, 2)}
 
 
 def parity(results: Path, meta: list[dict], lang: Language, runs: dict) -> dict:
