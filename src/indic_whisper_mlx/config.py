@@ -14,7 +14,7 @@ from pathlib import Path
 from indic_whisper_mlx.languages import Language, get
 
 HF_USER = "abysss2"  # the Hugging Face account the models are published under
-GITHUB_REPO = "Abishek-V/indic-whisper-mlx"
+GITHUB_REPO = "Abishek-V/whisper-tamil-small-mlx"
 CONFIGS = Path("configs")
 MODELS = Path("models")
 RESULTS = Path("results")

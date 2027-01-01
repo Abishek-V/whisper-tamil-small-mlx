@@ -1,4 +1,4 @@
-# indic-whisper-mlx
+# whisper-tamil-small-mlx
 
 Whisper models fine-tuned for Indian languages, converted to run natively on Apple Silicon with
 [MLX](https://github.com/ml-explore/mlx), and every one tested the same way, on speech it
