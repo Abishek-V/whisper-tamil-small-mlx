@@ -1,0 +1,27 @@
+{
+  "source": "vasista22/whisper-tamil-small",
+  "revision": "ac0d71cd70d4c66aec7126996cd9e56e97e698b7",
+  "licence": "apache-2.0",
+  "revision_date": "2023-04-24T21:03:31+00:00",
+  "date_override": "",
+  "existing_mlx_versions": [],
+  "problems": [],
+  "ok": true,
+  "checked": "2027-01-01T02:17:55+00:00",
+  "files": [
+    ".gitattributes",
+    "README.md",
+    "added_tokens.json",
+    "config.json",
+    "flax_model.msgpack",
+    "generation_config.json",
+    "merges.txt",
+    "normalizer.json",
+    "preprocessor_config.json",
+    "pytorch_model.bin",
+    "special_tokens_map.json",
+    "tokenizer_config.json",
+    "training_args.bin",
+    "vocab.json"
+  ]
+}

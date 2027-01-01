@@ -178,6 +178,10 @@ def summarize(rows: list[dict]) -> dict:
         "loops_repeat": sum(r["loop_repeat"] for r in rows),
         "loops_cap": sum(r["hit_cap"] for r in rows),
         "cap_hits_retried": sum(r["cap_retried"] for r in rows),
+        "loops_by_duration": {name: sum(r["loop"] for r in rows if r["bucket"] == name)
+                              for _, _, name in DURATION_BUCKETS},
+        "cap_hits_by_duration": {name: sum(r["hit_cap"] for r in rows if r["bucket"] == name)
+                                 for _, _, name in DURATION_BUCKETS},
         "hangs": sum(r["hang"] for r in rows),
         "fallback_clips": sum(r["fallback"] for r in rows),
         "empty_outputs": sum(r["empty_out"] for r in rows),

@@ -1,0 +1,71 @@
+{
+  "sessions": [
+    {
+      "started": "2027-01-01T01:03:42+00:00",
+      "thermal_start": "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded",
+      "clips": 5276,
+      "audio_seconds": 29732.27,
+      "transcribe_seconds": 1861.68,
+      "load_and_warmup_seconds": 1.11,
+      "finished": "2027-01-01T01:34:56+00:00",
+      "thermal_end": "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded",
+      "argv": [
+        "../whisper-tamil-mlx/.venv/bin/wtm",
+        "bench",
+        "--model",
+        "models/whisper-tamil-small-mlx-8bit",
+        "--decode",
+        "stable",
+        "--out",
+        "results/tamil/clips/small-8bit-stable.jsonl"
+      ],
+      "mlx_peak_gb": 1.062,
+      "process_max_rss_gb": 1.988
+    }
+  ],
+  "model": "models/whisper-tamil-small-mlx-8bit",
+  "model_path": "~/Personal Work/Code/Python/Apps/code/indic-whisper-mlx/models/whisper-tamil-small-mlx-8bit",
+  "settings": {
+    "weights_sha256": "b4c37c1ebf79b9f64d2f7a5bcede1a6aa52db3b06f5240630382ea8e47ef570b",
+    "config": {
+      "n_mels": 80,
+      "n_audio_ctx": 1500,
+      "n_audio_state": 768,
+      "n_audio_head": 12,
+      "n_audio_layer": 12,
+      "n_vocab": 51865,
+      "n_text_ctx": 448,
+      "n_text_state": 768,
+      "n_text_head": 12,
+      "n_text_layer": 12,
+      "model_type": "whisper",
+      "quantization": {
+        "group_size": 64,
+        "bits": 8
+      }
+    },
+    "decode": "stable",
+    "decode_options_10s": {
+      "temperature": 0.0,
+      "condition_on_previous_text": false,
+      "sample_len": 274
+    },
+    "decode_options_30s": {
+      "temperature": 0.0,
+      "condition_on_previous_text": false,
+      "sample_len": 445
+    },
+    "pad_to_30s": false,
+    "language": "ta",
+    "mlx-whisper": "0.4.3"
+  },
+  "machine": {
+    "chip": "Apple M5",
+    "memory_gb": 24,
+    "macos": "26.6.2",
+    "python": "3.12.13",
+    "mlx": "0.33.0",
+    "mlx-whisper": "0.4.3",
+    "numpy": "2.5.5"
+  }
+}

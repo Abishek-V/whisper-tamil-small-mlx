@@ -1,0 +1,67 @@
+{
+  "sessions": [
+    {
+      "started": "2027-01-01T00:25:33+00:00",
+      "thermal_start": "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded",
+      "clips": 5276,
+      "audio_seconds": 29732.27,
+      "transcribe_seconds": 2271.89,
+      "load_and_warmup_seconds": 1.55,
+      "finished": "2027-01-01T01:03:40+00:00",
+      "thermal_end": "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded",
+      "argv": [
+        "../whisper-tamil-mlx/.venv/bin/wtm",
+        "bench",
+        "--model",
+        "models/whisper-tamil-small-mlx",
+        "--decode",
+        "stable",
+        "--out",
+        "results/tamil/clips/small-fp16-stable.jsonl"
+      ],
+      "mlx_peak_gb": 1.228,
+      "process_max_rss_gb": 1.908
+    }
+  ],
+  "model": "models/whisper-tamil-small-mlx",
+  "model_path": "~/Personal Work/Code/Python/Apps/code/indic-whisper-mlx/models/whisper-tamil-small-mlx",
+  "settings": {
+    "weights_sha256": "6af4362bc2bc90cbaf534b9825d72611f97af7586b1a5e8cea01f4acf36a89a2",
+    "config": {
+      "n_mels": 80,
+      "n_audio_ctx": 1500,
+      "n_audio_state": 768,
+      "n_audio_head": 12,
+      "n_audio_layer": 12,
+      "n_vocab": 51865,
+      "n_text_ctx": 448,
+      "n_text_state": 768,
+      "n_text_head": 12,
+      "n_text_layer": 12,
+      "model_type": "whisper"
+    },
+    "decode": "stable",
+    "decode_options_10s": {
+      "temperature": 0.0,
+      "condition_on_previous_text": false,
+      "sample_len": 274
+    },
+    "decode_options_30s": {
+      "temperature": 0.0,
+      "condition_on_previous_text": false,
+      "sample_len": 445
+    },
+    "pad_to_30s": false,
+    "language": "ta",
+    "mlx-whisper": "0.4.3"
+  },
+  "machine": {
+    "chip": "Apple M5",
+    "memory_gb": 24,
+    "macos": "26.6.2",
+    "python": "3.12.13",
+    "mlx": "0.33.0",
+    "mlx-whisper": "0.4.3",
+    "numpy": "2.5.5"
+  }
+}

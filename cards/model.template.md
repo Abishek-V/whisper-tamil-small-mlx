@@ -39,6 +39,8 @@ model-index:
 **The model is {m[author]}'s** ({m[lab]}): its training and its accuracy are theirs. This repo
 is just an MLX conversion of [{m[source]}]({m[source_url]}): same weights, no retraining.
 
+<!--NOTE:intro-->
+
 ## Why use this version
 
 <!--NOTE:why-->
@@ -100,8 +102,8 @@ too, but the three extra settings matter:
   repetitive or unlikely, at temperatures 0.2, 0.4, … up to 1.0. On a {dflt[clips]}-clip sample
   of the benchmark, default decoding redid {dflt[run][fallback_clips]} clips. The retry made
   {dflt[fallback_vs_stable][more_errors]} of them worse and
-  {dflt[fallback_vs_stable][fewer_errors]} better, and {dflt[run][hangs]} clips took more than
-  10 s (the slowest {dflt[run][seconds_max]:.1f} s). Overall, WER on those clips was
+  {dflt[fallback_vs_stable][fewer_errors]} better, and the slowest clip took
+  {dflt[run][seconds_max]:.1f} s ({dflt[run][hangs]} took more than 10 s). Overall, WER on those clips was
   {dflt[run][wer]:.2f} with default decoding against {dflt[stable][wer]:.2f} with the
   recommended settings ({dflt[minus_stable][diff_points]:+.2f} points, 95% CI
   {dflt[minus_stable][ci95][0]:+.2f} to {dflt[minus_stable][ci95][1]:+.2f}).
@@ -162,8 +164,8 @@ one session.</sub>
 
 <!--NOTE:why_high-->
 
-- **Against whisper-large-v3-turbo:** {vs_turbo[diff_points]:+.2f} WER points (95% CI
-  {vs_turbo[ci95][0]:+.2f} to {vs_turbo[ci95][1]:+.2f}). Some of turbo's errors are a matter of
+- **Against whisper-large-v3-turbo:** turbo's WER minus this model's is
+  {vs_turbo[diff_points]:+.2f} points (95% CI {vs_turbo[ci95][0]:+.2f} to {vs_turbo[ci95][1]:+.2f}). Some of turbo's errors are a matter of
   script: even with `language="{m[code]}"`, it wrote Latin letters in
   {turbo[outputs_with_latin]} outputs, digits in {turbo[outputs_with_digits]} and other scripts
   in {turbo[outputs_with_other_script]}. But that doesn't explain the gap. On the

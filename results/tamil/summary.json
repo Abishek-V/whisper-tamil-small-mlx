@@ -1,0 +1,1368 @@
+{
+  "language": "tamil",
+  "clips_in_split": 5276,
+  "loop_repeats": 4,
+  "hang_seconds": 10.0,
+  "gate_points": 0.5,
+  "runs": {
+    "medium-4bit-stable": {
+      "clips": 5276,
+      "speakers": 553,
+      "scored_clips": 5273,
+      "audio_hours": 8.259,
+      "ref_words": 65174,
+      "wer": 60.46,
+      "cer": 26.84,
+      "wer_verbatim": 56.92,
+      "sub_del_ins": [
+        26690,
+        11957,
+        755
+      ],
+      "by_scenario": {
+        "Conversation": {
+          "clips": 2990,
+          "words": 24894,
+          "wer": 66.87,
+          "cer": 32.58
+        },
+        "Extempore": {
+          "clips": 1999,
+          "words": 37458,
+          "wer": 58.41,
+          "cer": 24.71
+        },
+        "Read": {
+          "clips": 284,
+          "words": 2822,
+          "wer": 31.04,
+          "cer": 7.95
+        }
+      },
+      "by_duration": {
+        "<2 s": {
+          "clips": 1725,
+          "words": 4374,
+          "wer": 67.44,
+          "cer": 37.87
+        },
+        "2–5 s": {
+          "clips": 1071,
+          "words": 8506,
+          "wer": 63.63,
+          "cer": 30.76
+        },
+        "5–10 s": {
+          "clips": 1537,
+          "words": 23842,
+          "wer": 59.81,
+          "cer": 25.25
+        },
+        "10–20 s": {
+          "clips": 851,
+          "words": 24496,
+          "wer": 59.73,
+          "cer": 26.53
+        },
+        "20–30 s": {
+          "clips": 89,
+          "words": 3956,
+          "wer": 54.32,
+          "cer": 21.52
+        }
+      },
+      "rtf": 0.1273,
+      "seconds_median": 0.623,
+      "seconds_p95": 1.514,
+      "seconds_max": 3.069,
+      "seconds_total": 3784.7,
+      "loops": 29,
+      "loops_repeat": 22,
+      "loops_cap": 19,
+      "cap_hits_retried": 0,
+      "loops_by_duration": {
+        "<2 s": 12,
+        "2–5 s": 9,
+        "5–10 s": 5,
+        "10–20 s": 2,
+        "20–30 s": 1
+      },
+      "cap_hits_by_duration": {
+        "<2 s": 10,
+        "2–5 s": 8,
+        "5–10 s": 1,
+        "10–20 s": 0,
+        "20–30 s": 0
+      },
+      "hangs": 0,
+      "fallback_clips": 0,
+      "empty_outputs": 0,
+      "outputs_with_digits": 0,
+      "outputs_with_latin": 0,
+      "outputs_with_other_script": 0,
+      "empty_ref_outputs": {
+        "3120c64d-d530-47c5-9470-0c1823d48a67_1_chunk_17.flac": "இது",
+        "989a5cea-8550-4064-a62d-688dafe4f064_1_chunk_7.flac": "ஆஹ்",
+        "41f198d9-5841-45b0-80fe-5240c91a4137_1_chunk_1.flac": "உம்ம்"
+      },
+      "tokens_per_second_median": 12.5,
+      "tokens_per_second_p99": 21.1,
+      "tokens_window_max": 419,
+      "clips_over_default_cap": 143,
+      "description": "Tamil medium, 4bit, recommended (stable) decoding",
+      "decode": "stable",
+      "model_path": "~/Personal Work/Code/Python/Apps/code/whisper-tamil-mlx/models/whisper-tamil-medium-mlx-4bit",
+      "weights_sha256": "2651eac83c0feabc2140387f7b24b8612f3beeef547b1185933d7e5bfc653ed8",
+      "machine": {
+        "chip": "Apple M5",
+        "memory_gb": 24,
+        "macos": "26.6.2",
+        "python": "3.12.13",
+        "mlx": "0.33.0",
+        "mlx-whisper": "0.4.3",
+        "numpy": "2.5.5"
+      },
+      "mlx_peak_gb": 1.147,
+      "process_max_rss_gb": 2.863,
+      "sessions": 1,
+      "weights_gb": 0.439,
+      "raw_without_cleanup": {
+        "wer": 60.79,
+        "cer": 26.95,
+        "wer_verbatim": 57.26
+      }
+    },
+    "medium-8bit-stable": {
+      "clips": 5276,
+      "speakers": 553,
+      "scored_clips": 5273,
+      "audio_hours": 8.259,
+      "ref_words": 65174,
+      "wer": 59.35,
+      "cer": 26.02,
+      "wer_verbatim": 56.04,
+      "sub_del_ins": [
+        26355,
+        11560,
+        763
+      ],
+      "by_scenario": {
+        "Conversation": {
+          "clips": 2990,
+          "words": 24894,
+          "wer": 65.73,
+          "cer": 31.67
+        },
+        "Extempore": {
+          "clips": 1999,
+          "words": 37458,
+          "wer": 57.29,
+          "cer": 23.93
+        },
+        "Read": {
+          "clips": 284,
+          "words": 2822,
+          "wer": 30.26,
+          "cer": 7.53
+        }
+      },
+      "by_duration": {
+        "<2 s": {
+          "clips": 1725,
+          "words": 4374,
+          "wer": 66.07,
+          "cer": 36.7
+        },
+        "2–5 s": {
+          "clips": 1071,
+          "words": 8506,
+          "wer": 62.81,
+          "cer": 30.04
+        },
+        "5–10 s": {
+          "clips": 1537,
+          "words": 23842,
+          "wer": 58.44,
+          "cer": 24.12
+        },
+        "10–20 s": {
+          "clips": 851,
+          "words": 24496,
+          "wer": 58.72,
+          "cer": 25.73
+        },
+        "20–30 s": {
+          "clips": 89,
+          "words": 3956,
+          "wer": 53.74,
+          "cer": 22.71
+        }
+      },
+      "rtf": 0.1617,
+      "seconds_median": 0.784,
+      "seconds_p95": 1.982,
+      "seconds_max": 4.019,
+      "seconds_total": 4806.2,
+      "loops": 18,
+      "loops_repeat": 16,
+      "loops_cap": 5,
+      "cap_hits_retried": 0,
+      "loops_by_duration": {
+        "<2 s": 8,
+        "2–5 s": 4,
+        "5–10 s": 3,
+        "10–20 s": 2,
+        "20–30 s": 1
+      },
+      "cap_hits_by_duration": {
+        "<2 s": 3,
+        "2–5 s": 2,
+        "5–10 s": 0,
+        "10–20 s": 0,
+        "20–30 s": 0
+      },
+      "hangs": 0,
+      "fallback_clips": 0,
+      "empty_outputs": 0,
+      "outputs_with_digits": 0,
+      "outputs_with_latin": 0,
+      "outputs_with_other_script": 0,
+      "empty_ref_outputs": {
+        "3120c64d-d530-47c5-9470-0c1823d48a67_1_chunk_17.flac": "இது",
+        "989a5cea-8550-4064-a62d-688dafe4f064_1_chunk_7.flac": "ஆஹ்",
+        "41f198d9-5841-45b0-80fe-5240c91a4137_1_chunk_1.flac": "உம்ம்"
+      },
+      "tokens_per_second_median": 12.6,
+      "tokens_per_second_p99": 21.4,
+      "tokens_window_max": 420,
+      "clips_over_default_cap": 142,
+      "description": "Tamil medium, 8bit, recommended (stable) decoding",
+      "decode": "stable",
+      "model_path": "~/Personal Work/Code/Python/Apps/code/whisper-tamil-mlx/models/whisper-tamil-medium-mlx-8bit",
+      "weights_sha256": "53f11fca81fa668c60de7d9500a7892c5530d79c5b1c346c9f74df2e26fd04c5",
+      "machine": {
+        "chip": "Apple M5",
+        "memory_gb": 24,
+        "macos": "26.6.2",
+        "python": "3.12.13",
+        "mlx": "0.33.0",
+        "mlx-whisper": "0.4.3",
+        "numpy": "2.5.5"
+      },
+      "mlx_peak_gb": 1.526,
+      "process_max_rss_gb": 3.303,
+      "sessions": 1,
+      "weights_gb": 0.818,
+      "raw_without_cleanup": {
+        "wer": 59.45,
+        "cer": 26.02,
+        "wer_verbatim": 56.16
+      }
+    },
+    "medium-fp16-default": {
+      "clips": 5276,
+      "speakers": 553,
+      "scored_clips": 5273,
+      "audio_hours": 8.259,
+      "ref_words": 65174,
+      "wer": 61.24,
+      "cer": 28.86,
+      "wer_verbatim": 58.16,
+      "sub_del_ins": [
+        26071,
+        13084,
+        757
+      ],
+      "by_scenario": {
+        "Conversation": {
+          "clips": 2990,
+          "words": 24894,
+          "wer": 66.84,
+          "cer": 33.5
+        },
+        "Extempore": {
+          "clips": 1999,
+          "words": 37458,
+          "wer": 59.67,
+          "cer": 27.46
+        },
+        "Read": {
+          "clips": 284,
+          "words": 2822,
+          "wer": 32.64,
+          "cer": 9.26
+        }
+      },
+      "by_duration": {
+        "<2 s": {
+          "clips": 1725,
+          "words": 4374,
+          "wer": 66.32,
+          "cer": 36.99
+        },
+        "2–5 s": {
+          "clips": 1071,
+          "words": 8506,
+          "wer": 62.9,
+          "cer": 30.15
+        },
+        "5–10 s": {
+          "clips": 1537,
+          "words": 23842,
+          "wer": 59.71,
+          "cer": 25.37
+        },
+        "10–20 s": {
+          "clips": 851,
+          "words": 24496,
+          "wer": 61.04,
+          "cer": 29.6
+        },
+        "20–30 s": {
+          "clips": 89,
+          "words": 3956,
+          "wer": 62.46,
+          "cer": 36.49
+        }
+      },
+      "rtf": 0.6666,
+      "seconds_median": 1.019,
+      "seconds_p95": 19.546,
+      "seconds_max": 29.593,
+      "seconds_total": 19820.7,
+      "loops": 144,
+      "loops_repeat": 14,
+      "loops_cap": 133,
+      "cap_hits_retried": 171,
+      "loops_by_duration": {
+        "<2 s": 3,
+        "2–5 s": 1,
+        "5–10 s": 5,
+        "10–20 s": 80,
+        "20–30 s": 55
+      },
+      "cap_hits_by_duration": {
+        "<2 s": 1,
+        "2–5 s": 0,
+        "5–10 s": 1,
+        "10–20 s": 76,
+        "20–30 s": 55
+      },
+      "hangs": 840,
+      "fallback_clips": 1007,
+      "empty_outputs": 0,
+      "outputs_with_digits": 2,
+      "outputs_with_latin": 0,
+      "outputs_with_other_script": 0,
+      "empty_ref_outputs": {
+        "3120c64d-d530-47c5-9470-0c1823d48a67_1_chunk_17.flac": "இது",
+        "989a5cea-8550-4064-a62d-688dafe4f064_1_chunk_7.flac": "ஆஹ்",
+        "41f198d9-5841-45b0-80fe-5240c91a4137_1_chunk_1.flac": "உம்ம்"
+      },
+      "tokens_per_second_median": 12.3,
+      "tokens_per_second_p99": 21.2,
+      "tokens_window_max": 224,
+      "clips_over_default_cap": 0,
+      "description": "Tamil medium, fp16, mlx-whisper's default decoding",
+      "decode": "default",
+      "model_path": "~/Personal Work/Code/Python/Apps/code/whisper-tamil-mlx/models/whisper-tamil-medium-mlx",
+      "weights_sha256": "436408562ef81a40ae6c7ca0942ae1526efe6e9bc7180c81ab11fefdd359230f",
+      "machine": {
+        "chip": "Apple M5",
+        "memory_gb": 24,
+        "macos": "26.6.2",
+        "python": "3.12.13",
+        "mlx": "0.33.0",
+        "mlx-whisper": "0.4.3",
+        "numpy": "2.5.5"
+      },
+      "mlx_peak_gb": 2.236,
+      "process_max_rss_gb": 3.192,
+      "sessions": 1,
+      "weights_gb": 1.528,
+      "raw_without_cleanup": {
+        "wer": 61.33,
+        "cer": 28.86,
+        "wer_verbatim": 58.25
+      },
+      "vs": {
+        "medium-fp16-stable": {
+          "diff_points": 1.86,
+          "diff_points_exact": 1.855034216098444,
+          "ci95": [
+            1.48,
+            2.24
+          ],
+          "speakers": 553
+        }
+      },
+      "cap_hits_long_speech": 119,
+      "loops_other": 25,
+      "hangs_with_fallback": 840,
+      "fallback_vs_stable": {
+        "clips": 1007,
+        "more_errors": 530,
+        "fewer_errors": 232
+      }
+    },
+    "medium-fp16-stable": {
+      "clips": 5276,
+      "speakers": 553,
+      "scored_clips": 5273,
+      "audio_hours": 8.259,
+      "ref_words": 65174,
+      "wer": 59.38,
+      "cer": 26.07,
+      "wer_verbatim": 56.08,
+      "sub_del_ins": [
+        26356,
+        11585,
+        762
+      ],
+      "by_scenario": {
+        "Conversation": {
+          "clips": 2990,
+          "words": 24894,
+          "wer": 65.82,
+          "cer": 31.75
+        },
+        "Extempore": {
+          "clips": 1999,
+          "words": 37458,
+          "wer": 57.31,
+          "cer": 23.95
+        },
+        "Read": {
+          "clips": 284,
+          "words": 2822,
+          "wer": 30.19,
+          "cer": 7.5
+        }
+      },
+      "by_duration": {
+        "<2 s": {
+          "clips": 1725,
+          "words": 4374,
+          "wer": 66.07,
+          "cer": 36.72
+        },
+        "2–5 s": {
+          "clips": 1071,
+          "words": 8506,
+          "wer": 62.93,
+          "cer": 30.17
+        },
+        "5–10 s": {
+          "clips": 1537,
+          "words": 23842,
+          "wer": 58.44,
+          "cer": 24.12
+        },
+        "10–20 s": {
+          "clips": 851,
+          "words": 24496,
+          "wer": 58.79,
+          "cer": 25.78
+        },
+        "20–30 s": {
+          "clips": 89,
+          "words": 3956,
+          "wer": 53.74,
+          "cer": 22.76
+        }
+      },
+      "rtf": 0.1973,
+      "seconds_median": 0.929,
+      "seconds_p95": 2.545,
+      "seconds_max": 5.317,
+      "seconds_total": 5866.9,
+      "loops": 19,
+      "loops_repeat": 17,
+      "loops_cap": 5,
+      "cap_hits_retried": 0,
+      "loops_by_duration": {
+        "<2 s": 7,
+        "2–5 s": 4,
+        "5–10 s": 4,
+        "10–20 s": 3,
+        "20–30 s": 1
+      },
+      "cap_hits_by_duration": {
+        "<2 s": 3,
+        "2–5 s": 2,
+        "5–10 s": 0,
+        "10–20 s": 0,
+        "20–30 s": 0
+      },
+      "hangs": 0,
+      "fallback_clips": 0,
+      "empty_outputs": 0,
+      "outputs_with_digits": 0,
+      "outputs_with_latin": 0,
+      "outputs_with_other_script": 0,
+      "empty_ref_outputs": {
+        "3120c64d-d530-47c5-9470-0c1823d48a67_1_chunk_17.flac": "இது",
+        "989a5cea-8550-4064-a62d-688dafe4f064_1_chunk_7.flac": "ஆஹ்",
+        "41f198d9-5841-45b0-80fe-5240c91a4137_1_chunk_1.flac": "உம்ம்"
+      },
+      "tokens_per_second_median": 12.6,
+      "tokens_per_second_p99": 21.4,
+      "tokens_window_max": 420,
+      "clips_over_default_cap": 141,
+      "description": "Tamil medium, fp16, recommended (stable) decoding",
+      "decode": "stable",
+      "model_path": "~/Personal Work/Code/Python/Apps/code/whisper-tamil-mlx/models/whisper-tamil-medium-mlx",
+      "weights_sha256": "436408562ef81a40ae6c7ca0942ae1526efe6e9bc7180c81ab11fefdd359230f",
+      "machine": {
+        "chip": "Apple M5",
+        "memory_gb": 24,
+        "macos": "26.6.2",
+        "python": "3.12.13",
+        "mlx": "0.33.0",
+        "mlx-whisper": "0.4.3",
+        "numpy": "2.5.5"
+      },
+      "mlx_peak_gb": 2.236,
+      "process_max_rss_gb": 4.009,
+      "sessions": 1,
+      "weights_gb": 1.528,
+      "raw_without_cleanup": {
+        "wer": 59.49,
+        "cer": 26.06,
+        "wer_verbatim": 56.19
+      },
+      "vs": {
+        "small-fp16-stable": {
+          "diff_points": -3.56,
+          "diff_points_exact": -3.55816736735508,
+          "ci95": [
+            -4.03,
+            -3.14
+          ],
+          "speakers": 553
+        }
+      }
+    },
+    "small-4bit-stable": {
+      "clips": 5276,
+      "speakers": 553,
+      "scored_clips": 5273,
+      "audio_hours": 8.259,
+      "ref_words": 65174,
+      "wer": 65.22,
+      "cer": 30.88,
+      "wer_verbatim": 62.2,
+      "sub_del_ins": [
+        27994,
+        13474,
+        1036
+      ],
+      "by_scenario": {
+        "Conversation": {
+          "clips": 2990,
+          "words": 24894,
+          "wer": 73.04,
+          "cer": 37.56
+        },
+        "Extempore": {
+          "clips": 1999,
+          "words": 37458,
+          "wer": 62.26,
+          "cer": 28.29
+        },
+        "Read": {
+          "clips": 284,
+          "words": 2822,
+          "wer": 35.36,
+          "cer": 10.61
+        }
+      },
+      "by_duration": {
+        "<2 s": {
+          "clips": 1725,
+          "words": 4374,
+          "wer": 82.37,
+          "cer": 53.59
+        },
+        "2–5 s": {
+          "clips": 1071,
+          "words": 8506,
+          "wer": 70.19,
+          "cer": 35.3
+        },
+        "5–10 s": {
+          "clips": 1537,
+          "words": 23842,
+          "wer": 63.5,
+          "cer": 28.25
+        },
+        "10–20 s": {
+          "clips": 851,
+          "words": 24496,
+          "wer": 63.25,
+          "cer": 29.77
+        },
+        "20–30 s": {
+          "clips": 89,
+          "words": 3956,
+          "wer": 58.11,
+          "cer": 26.68
+        }
+      },
+      "rtf": 0.0573,
+      "seconds_median": 0.265,
+      "seconds_p95": 0.754,
+      "seconds_max": 1.405,
+      "seconds_total": 1702.2,
+      "loops": 130,
+      "loops_repeat": 40,
+      "loops_cap": 114,
+      "cap_hits_retried": 0,
+      "loops_by_duration": {
+        "<2 s": 103,
+        "2–5 s": 15,
+        "5–10 s": 6,
+        "10–20 s": 5,
+        "20–30 s": 1
+      },
+      "cap_hits_by_duration": {
+        "<2 s": 100,
+        "2–5 s": 12,
+        "5–10 s": 0,
+        "10–20 s": 2,
+        "20–30 s": 0
+      },
+      "hangs": 0,
+      "fallback_clips": 0,
+      "empty_outputs": 2,
+      "outputs_with_digits": 6,
+      "outputs_with_latin": 1,
+      "outputs_with_other_script": 0,
+      "empty_ref_outputs": {
+        "3120c64d-d530-47c5-9470-0c1823d48a67_1_chunk_17.flac": "சித்தி",
+        "989a5cea-8550-4064-a62d-688dafe4f064_1_chunk_7.flac": "ஆஹ்",
+        "41f198d9-5841-45b0-80fe-5240c91a4137_1_chunk_1.flac": "மு"
+      },
+      "tokens_per_second_median": 12.3,
+      "tokens_per_second_p99": 23.1,
+      "tokens_window_max": 428,
+      "clips_over_default_cap": 119,
+      "description": "Tamil small, 4bit, recommended (stable) decoding",
+      "decode": "stable",
+      "model_path": "~/Personal Work/Code/Python/Apps/code/indic-whisper-mlx/models/whisper-tamil-small-mlx-4bit",
+      "weights_sha256": "f4e86359c8f7980921545c65ee44c6a7a395c82db34758709fbc07034fad42d0",
+      "machine": {
+        "chip": "Apple M5",
+        "memory_gb": 24,
+        "macos": "26.6.2",
+        "python": "3.12.13",
+        "mlx": "0.33.0",
+        "mlx-whisper": "0.4.3",
+        "numpy": "2.5.5"
+      },
+      "mlx_peak_gb": 0.972,
+      "process_max_rss_gb": 1.597,
+      "sessions": 1,
+      "weights_gb": 0.141,
+      "raw_without_cleanup": {
+        "wer": 65.7,
+        "cer": 31.11,
+        "wer_verbatim": 62.69
+      }
+    },
+    "small-8bit-stable": {
+      "clips": 5276,
+      "speakers": 553,
+      "scored_clips": 5273,
+      "audio_hours": 8.259,
+      "ref_words": 65174,
+      "wer": 63.0,
+      "cer": 28.82,
+      "wer_verbatim": 60.18,
+      "sub_del_ins": [
+        27677,
+        12280,
+        1102
+      ],
+      "by_scenario": {
+        "Conversation": {
+          "clips": 2990,
+          "words": 24894,
+          "wer": 70.8,
+          "cer": 35.49
+        },
+        "Extempore": {
+          "clips": 1999,
+          "words": 37458,
+          "wer": 60.11,
+          "cer": 26.17
+        },
+        "Read": {
+          "clips": 284,
+          "words": 2822,
+          "wer": 32.57,
+          "cer": 9.43
+        }
+      },
+      "by_duration": {
+        "<2 s": {
+          "clips": 1725,
+          "words": 4374,
+          "wer": 80.06,
+          "cer": 50.89
+        },
+        "2–5 s": {
+          "clips": 1071,
+          "words": 8506,
+          "wer": 68.02,
+          "cer": 33.06
+        },
+        "5–10 s": {
+          "clips": 1537,
+          "words": 23842,
+          "wer": 61.27,
+          "cer": 26.58
+        },
+        "10–20 s": {
+          "clips": 851,
+          "words": 24496,
+          "wer": 60.97,
+          "cer": 27.59
+        },
+        "20–30 s": {
+          "clips": 89,
+          "words": 3956,
+          "wer": 56.32,
+          "cer": 23.78
+        }
+      },
+      "rtf": 0.0626,
+      "seconds_median": 0.288,
+      "seconds_p95": 0.822,
+      "seconds_max": 2.068,
+      "seconds_total": 1861.7,
+      "loops": 120,
+      "loops_repeat": 39,
+      "loops_cap": 101,
+      "cap_hits_retried": 0,
+      "loops_by_duration": {
+        "<2 s": 100,
+        "2–5 s": 8,
+        "5–10 s": 4,
+        "10–20 s": 7,
+        "20–30 s": 1
+      },
+      "cap_hits_by_duration": {
+        "<2 s": 95,
+        "2–5 s": 6,
+        "5–10 s": 0,
+        "10–20 s": 0,
+        "20–30 s": 0
+      },
+      "hangs": 0,
+      "fallback_clips": 0,
+      "empty_outputs": 0,
+      "outputs_with_digits": 6,
+      "outputs_with_latin": 1,
+      "outputs_with_other_script": 0,
+      "empty_ref_outputs": {
+        "3120c64d-d530-47c5-9470-0c1823d48a67_1_chunk_17.flac": "இதுதொடர்பான விசாரணையை பிரதமர் திரு",
+        "989a5cea-8550-4064-a62d-688dafe4f064_1_chunk_7.flac": "ஆஹ்",
+        "41f198d9-5841-45b0-80fe-5240c91a4137_1_chunk_1.flac": "உம்ம்"
+      },
+      "tokens_per_second_median": 12.5,
+      "tokens_per_second_p99": 22.6,
+      "tokens_window_max": 420,
+      "clips_over_default_cap": 133,
+      "description": "Tamil small, 8bit, recommended (stable) decoding",
+      "decode": "stable",
+      "model_path": "~/Personal Work/Code/Python/Apps/code/indic-whisper-mlx/models/whisper-tamil-small-mlx-8bit",
+      "weights_sha256": "b4c37c1ebf79b9f64d2f7a5bcede1a6aa52db3b06f5240630382ea8e47ef570b",
+      "machine": {
+        "chip": "Apple M5",
+        "memory_gb": 24,
+        "macos": "26.6.2",
+        "python": "3.12.13",
+        "mlx": "0.33.0",
+        "mlx-whisper": "0.4.3",
+        "numpy": "2.5.5"
+      },
+      "mlx_peak_gb": 1.062,
+      "process_max_rss_gb": 1.988,
+      "sessions": 1,
+      "weights_gb": 0.26,
+      "raw_without_cleanup": {
+        "wer": 63.29,
+        "cer": 28.92,
+        "wer_verbatim": 60.47
+      }
+    },
+    "small-fp16-stable": {
+      "clips": 5276,
+      "speakers": 553,
+      "scored_clips": 5273,
+      "audio_hours": 8.259,
+      "ref_words": 65174,
+      "wer": 62.94,
+      "cer": 28.76,
+      "wer_verbatim": 60.1,
+      "sub_del_ins": [
+        27739,
+        12161,
+        1122
+      ],
+      "by_scenario": {
+        "Conversation": {
+          "clips": 2990,
+          "words": 24894,
+          "wer": 70.73,
+          "cer": 35.37
+        },
+        "Extempore": {
+          "clips": 1999,
+          "words": 37458,
+          "wer": 60.06,
+          "cer": 26.12
+        },
+        "Read": {
+          "clips": 284,
+          "words": 2822,
+          "wer": 32.49,
+          "cer": 9.66
+        }
+      },
+      "by_duration": {
+        "<2 s": {
+          "clips": 1725,
+          "words": 4374,
+          "wer": 79.7,
+          "cer": 50.5
+        },
+        "2–5 s": {
+          "clips": 1071,
+          "words": 8506,
+          "wer": 68.26,
+          "cer": 33.4
+        },
+        "5–10 s": {
+          "clips": 1537,
+          "words": 23842,
+          "wer": 61.27,
+          "cer": 26.6
+        },
+        "10–20 s": {
+          "clips": 851,
+          "words": 24496,
+          "wer": 60.82,
+          "cer": 27.37
+        },
+        "20–30 s": {
+          "clips": 89,
+          "words": 3956,
+          "wer": 56.17,
+          "cer": 23.66
+        }
+      },
+      "rtf": 0.0764,
+      "seconds_median": 0.348,
+      "seconds_p95": 1.043,
+      "seconds_max": 2.375,
+      "seconds_total": 2271.9,
+      "loops": 125,
+      "loops_repeat": 40,
+      "loops_cap": 107,
+      "cap_hits_retried": 0,
+      "loops_by_duration": {
+        "<2 s": 102,
+        "2–5 s": 11,
+        "5–10 s": 5,
+        "10–20 s": 5,
+        "20–30 s": 2
+      },
+      "cap_hits_by_duration": {
+        "<2 s": 97,
+        "2–5 s": 9,
+        "5–10 s": 1,
+        "10–20 s": 0,
+        "20–30 s": 0
+      },
+      "hangs": 0,
+      "fallback_clips": 0,
+      "empty_outputs": 0,
+      "outputs_with_digits": 7,
+      "outputs_with_latin": 2,
+      "outputs_with_other_script": 0,
+      "empty_ref_outputs": {
+        "3120c64d-d530-47c5-9470-0c1823d48a67_1_chunk_17.flac": "இதுதொடர்பான விசாரணையை பிரதமர் திரு",
+        "989a5cea-8550-4064-a62d-688dafe4f064_1_chunk_7.flac": "ஆஹ்",
+        "41f198d9-5841-45b0-80fe-5240c91a4137_1_chunk_1.flac": "உம்ம்"
+      },
+      "tokens_per_second_median": 12.5,
+      "tokens_per_second_p99": 22.6,
+      "tokens_window_max": 398,
+      "clips_over_default_cap": 134,
+      "description": "Tamil small, fp16, recommended (stable) decoding",
+      "decode": "stable",
+      "model_path": "~/Personal Work/Code/Python/Apps/code/indic-whisper-mlx/models/whisper-tamil-small-mlx",
+      "weights_sha256": "6af4362bc2bc90cbaf534b9825d72611f97af7586b1a5e8cea01f4acf36a89a2",
+      "machine": {
+        "chip": "Apple M5",
+        "memory_gb": 24,
+        "macos": "26.6.2",
+        "python": "3.12.13",
+        "mlx": "0.33.0",
+        "mlx-whisper": "0.4.3",
+        "numpy": "2.5.5"
+      },
+      "mlx_peak_gb": 1.228,
+      "process_max_rss_gb": 1.908,
+      "sessions": 1,
+      "weights_gb": 0.484,
+      "raw_without_cleanup": {
+        "wer": 63.22,
+        "cer": 28.86,
+        "wer_verbatim": 60.38
+      },
+      "vs": {
+        "medium-fp16-stable": {
+          "diff_points": 3.56,
+          "diff_points_exact": 3.55816736735508,
+          "ci95": [
+            3.14,
+            4.03
+          ],
+          "speakers": 553
+        }
+      }
+    },
+    "turbo-stable": {
+      "clips": 5276,
+      "speakers": 553,
+      "scored_clips": 5273,
+      "audio_hours": 8.259,
+      "ref_words": 65174,
+      "wer": 89.35,
+      "cer": 52.47,
+      "wer_verbatim": 90.17,
+      "sub_del_ins": [
+        36185,
+        20120,
+        1927
+      ],
+      "by_scenario": {
+        "Conversation": {
+          "clips": 2990,
+          "words": 24894,
+          "wer": 92.05,
+          "cer": 56.4
+        },
+        "Extempore": {
+          "clips": 1999,
+          "words": 37458,
+          "wer": 87.79,
+          "cer": 51.03
+        },
+        "Read": {
+          "clips": 284,
+          "words": 2822,
+          "wer": 86.18,
+          "cer": 39.24
+        }
+      },
+      "by_duration": {
+        "<2 s": {
+          "clips": 1725,
+          "words": 4374,
+          "wer": 102.45,
+          "cer": 85.47
+        },
+        "2–5 s": {
+          "clips": 1071,
+          "words": 8506,
+          "wer": 90.83,
+          "cer": 54.26
+        },
+        "5–10 s": {
+          "clips": 1537,
+          "words": 23842,
+          "wer": 88.44,
+          "cer": 46.2
+        },
+        "10–20 s": {
+          "clips": 851,
+          "words": 24496,
+          "wer": 87.16,
+          "cer": 51.51
+        },
+        "20–30 s": {
+          "clips": 89,
+          "words": 3956,
+          "wer": 90.72,
+          "cer": 66.66
+        }
+      },
+      "rtf": 0.1487,
+      "seconds_median": 0.692,
+      "seconds_p95": 1.833,
+      "seconds_max": 6.607,
+      "seconds_total": 4420.5,
+      "loops": 964,
+      "loops_repeat": 646,
+      "loops_cap": 886,
+      "cap_hits_retried": 0,
+      "loops_by_duration": {
+        "<2 s": 172,
+        "2–5 s": 159,
+        "5–10 s": 297,
+        "10–20 s": 288,
+        "20–30 s": 48
+      },
+      "cap_hits_by_duration": {
+        "<2 s": 155,
+        "2–5 s": 137,
+        "5–10 s": 275,
+        "10–20 s": 275,
+        "20–30 s": 44
+      },
+      "hangs": 0,
+      "fallback_clips": 0,
+      "empty_outputs": 269,
+      "outputs_with_digits": 217,
+      "outputs_with_latin": 345,
+      "outputs_with_other_script": 323,
+      "empty_ref_outputs": {
+        "3120c64d-d530-47c5-9470-0c1823d48a67_1_chunk_17.flac": "நான் விடம் விடம்",
+        "989a5cea-8550-4064-a62d-688dafe4f064_1_chunk_7.flac": "வா",
+        "41f198d9-5841-45b0-80fe-5240c91a4137_1_chunk_1.flac": "நான் வார்க்கிறேன்"
+      },
+      "tokens_per_second_median": 15.7,
+      "tokens_per_second_p99": 53.5,
+      "tokens_window_max": 445,
+      "clips_over_default_cap": 572,
+      "description": "whisper-large-v3-turbo, recommended (stable) decoding",
+      "decode": "stable",
+      "model_path": "~/.cache/huggingface/hub/models--mlx-community--whisper-large-v3-turbo/snapshots/a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
+      "weights_sha256": "951ed3fc1203e6a62467abb2144a96ce7eafca8fa77e3704fdb8635ff3e7f8a6",
+      "machine": {
+        "chip": "Apple M5",
+        "memory_gb": 24,
+        "macos": "26.6.2",
+        "python": "3.12.13",
+        "mlx": "0.33.0",
+        "mlx-whisper": "0.4.3",
+        "numpy": "2.5.5"
+      },
+      "mlx_peak_gb": 2.19,
+      "process_max_rss_gb": 3.675,
+      "sessions": 1,
+      "weights_gb": 1.614,
+      "raw_without_cleanup": {
+        "wer": 106.37,
+        "cer": 59.82,
+        "wer_verbatim": 107.22
+      },
+      "vs": {
+        "medium-fp16-stable": {
+          "diff_points": 29.96,
+          "diff_points_exact": 29.964402982784545,
+          "ci95": [
+            28.78,
+            31.32
+          ],
+          "speakers": 553
+        },
+        "small-fp16-stable": {
+          "diff_points": 26.41,
+          "diff_points_exact": 26.406235615429466,
+          "ci95": [
+            25.17,
+            27.76
+          ],
+          "speakers": 553
+        }
+      },
+      "script_only": {
+        "medium-fp16-stable": {
+          "clips": 4504,
+          "scored_clips": 4501,
+          "wer": 88.11,
+          "base_wer": 59.97,
+          "minus_base": {
+            "diff_points": 28.14,
+            "diff_points_exact": 28.14324163724702,
+            "ci95": [
+              27.15,
+              29.23
+            ],
+            "speakers": 459
+          }
+        },
+        "small-fp16-stable": {
+          "clips": 4504,
+          "scored_clips": 4501,
+          "wer": 88.11,
+          "base_wer": 63.38,
+          "minus_base": {
+            "diff_points": 24.74,
+            "diff_points_exact": 24.735223181516307,
+            "ci95": [
+              23.66,
+              25.86
+            ],
+            "speakers": 459
+          }
+        }
+      }
+    }
+  },
+  "skipped": {},
+  "scored_on_clips": 5276,
+  "gate": {
+    "medium-8bit-stable": {
+      "diff_points": -0.04,
+      "diff_points_exact": -0.03835885475803234,
+      "ci95": [
+        -0.08,
+        0.0
+      ],
+      "speakers": 553,
+      "loops": [
+        19,
+        18
+      ],
+      "hangs": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    "medium-4bit-stable": {
+      "diff_points": 1.07,
+      "diff_points_exact": 1.0725135790345843,
+      "ci95": [
+        0.85,
+        1.27
+      ],
+      "speakers": 553,
+      "loops": [
+        19,
+        29
+      ],
+      "hangs": [
+        0,
+        0
+      ],
+      "pass": false
+    },
+    "small-8bit-stable": {
+      "diff_points": 0.06,
+      "diff_points_exact": 0.05677110504188787,
+      "ci95": [
+        -0.05,
+        0.17
+      ],
+      "speakers": 553,
+      "loops": [
+        125,
+        120
+      ],
+      "hangs": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    "small-4bit-stable": {
+      "diff_points": 2.27,
+      "diff_points_exact": 2.2739129100561573,
+      "ci95": [
+        1.99,
+        2.57
+      ],
+      "speakers": 553,
+      "loops": [
+        125,
+        130
+      ],
+      "hangs": [
+        0,
+        0
+      ],
+      "pass": false
+    }
+  },
+  "dataset": {
+    "clips": 5276,
+    "speakers": 553,
+    "districts": 32,
+    "rural_clip_pct": 68.1,
+    "female_clip_pct": 62.3,
+    "audio_hours": 8.26
+  },
+  "parity": {
+    "medium": {
+      "clips": 500,
+      "pytorch_fp32": {
+        "wer": 57.96,
+        "cer": 25.43,
+        "loops": 2
+      },
+      "mlx_fp16": {
+        "wer": 57.94,
+        "cer": 25.46,
+        "loops": 2
+      },
+      "pytorch_fp32_raw_wer": 57.93,
+      "mlx_fp16_raw_wer": 57.91,
+      "identical_outputs": 484,
+      "mlx_minus_pytorch": {
+        "diff_points": -0.02,
+        "diff_points_exact": -0.016181229773462782,
+        "ci95": [
+          -0.11,
+          0.06
+        ],
+        "speakers": 240
+      },
+      "meta": {
+        "model": "vasista22/whisper-tamil-medium@f50aae83b70d1262635aabb869cb0a9ac0a3b8dd",
+        "framework": "transformers",
+        "dtype": "float32",
+        "generation_config": "openai/whisper-medium@abdf7c39ab9d0397620ccaea8974cc764cd0953e",
+        "input": "mlx-whisper log-mel",
+        "pad_to_30s": false,
+        "device": "mps",
+        "started": "2026-12-24T04:03:08+00:00",
+        "finished": "2026-12-24T04:38:49+00:00",
+        "clips": 500,
+        "torch": "2.16.0",
+        "transformers": "5.27.1"
+      }
+    }
+  },
+  "sample500": {
+    "small-fp16-default": {
+      "clips": 500,
+      "against": "small-fp16-stable",
+      "run": {
+        "wer": 70.15,
+        "cer": 38.63,
+        "wer_verbatim": 67.54,
+        "loops": 11,
+        "loops_repeat": 4,
+        "loops_cap": 11,
+        "cap_hits_retried": 15,
+        "hangs": 0,
+        "fallback_clips": 104,
+        "empty_outputs": 0,
+        "outputs_with_latin": 1,
+        "outputs_with_other_script": 0,
+        "outputs_with_digits": 1,
+        "rtf": 0.2448,
+        "seconds_median": 0.367,
+        "seconds_p95": 6.933,
+        "seconds_max": 8.277,
+        "clips": 500
+      },
+      "stable": {
+        "wer": 62.65,
+        "cer": 28.87,
+        "wer_verbatim": 59.48,
+        "loops": 11,
+        "loops_repeat": 3,
+        "loops_cap": 10,
+        "cap_hits_retried": 0,
+        "hangs": 0,
+        "fallback_clips": 0,
+        "empty_outputs": 0,
+        "outputs_with_latin": 0,
+        "outputs_with_other_script": 0,
+        "outputs_with_digits": 0,
+        "rtf": 0.0776,
+        "seconds_median": 0.354,
+        "seconds_p95": 1.034,
+        "seconds_max": 2.29,
+        "clips": 500
+      },
+      "minus_stable": {
+        "diff_points": 7.49,
+        "diff_points_exact": 7.491909385113269,
+        "ci95": [
+          5.28,
+          9.86
+        ],
+        "speakers": 240
+      },
+      "cap_hits_long_speech": 10,
+      "loops_other": 1,
+      "hangs_with_fallback": 0,
+      "fallback_vs_stable": {
+        "clips": 104,
+        "more_errors": 77,
+        "fewer_errors": 13
+      }
+    },
+    "turbo-default": {
+      "clips": 500,
+      "against": "turbo-stable",
+      "run": {
+        "wer": 110.13,
+        "cer": 74.15,
+        "wer_verbatim": 110.66,
+        "loops": 119,
+        "loops_repeat": 29,
+        "loops_cap": 112,
+        "cap_hits_retried": 62,
+        "hangs": 141,
+        "fallback_clips": 273,
+        "empty_outputs": 42,
+        "outputs_with_latin": 138,
+        "outputs_with_other_script": 52,
+        "outputs_with_digits": 27,
+        "rtf": 1.3879,
+        "seconds_median": 4.399,
+        "seconds_p95": 23.855,
+        "seconds_max": 63.602,
+        "clips": 500
+      },
+      "stable": {
+        "wer": 87.22,
+        "cer": 51.27,
+        "wer_verbatim": 88.12,
+        "loops": 95,
+        "loops_repeat": 62,
+        "loops_cap": 87,
+        "cap_hits_retried": 0,
+        "hangs": 0,
+        "fallback_clips": 0,
+        "empty_outputs": 18,
+        "outputs_with_latin": 25,
+        "outputs_with_other_script": 24,
+        "outputs_with_digits": 22,
+        "rtf": 0.1504,
+        "seconds_median": 0.684,
+        "seconds_p95": 1.759,
+        "seconds_max": 3.917,
+        "clips": 500
+      },
+      "minus_stable": {
+        "diff_points": 22.91,
+        "diff_points_exact": 22.9126213592233,
+        "ci95": [
+          13.54,
+          34.06
+        ],
+        "speakers": 240
+      },
+      "cap_hits_long_speech": 21,
+      "loops_other": 98,
+      "hangs_with_fallback": 141,
+      "fallback_vs_stable": {
+        "clips": 273,
+        "more_errors": 108,
+        "fewer_errors": 28
+      }
+    }
+  },
+  "speed": {}
+}
