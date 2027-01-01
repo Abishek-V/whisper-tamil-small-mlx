@@ -43,3 +43,30 @@ def test_quantised_section_reports_pass_and_fail():
     assert "whisper-tamil-small-mlx-8bit" in text and "**4-bit: not released.**" in text
     assert "whisper-tamil-small-mlx-4bit" not in text
     assert "+2.00 points" in text and "at most +0.5" in text
+
+
+def test_fold_closes_sections_but_keeps_credits_open():
+    from indic_whisper_mlx.card import fold
+
+    text = fold("## One\n\nbody\n### sub\nx\n\n## Credits and licences\n\nc\n")
+    assert "<details>\n<summary><b>One</b></summary>\n\nbody\n### sub\nx\n\n</details>" in text
+    assert "## Credits and licences\n\nc" in text and text.count("<details>") == 1
+
+
+@pytest.mark.skipif(not __import__("pathlib").Path("results/tamil/summary.json").exists(),
+                    reason="needs the Tamil results")
+def test_cards_lead_with_the_release_and_credit_the_author():
+    from indic_whisper_mlx import config
+    from indic_whisper_mlx.card import render_cards
+
+    spec = config.load("configs/tamil-small.toml")
+    cards = render_cards(spec)
+    assert set(cards) == {"fp16", "8bit"}
+    for text in cards.values():
+        body = text.split("\n---\n", 1)[1]
+        opening = body.split("## Quick start")[0]
+        assert "speech-to-text that runs on your Mac" in opening.split("\n\n")[1]
+        assert "by Vasista Sai Lodagala" in opening and "are theirs" in opening
+        assert "(this one)**" in opening and "my model" not in text.lower()
+        assert "](#" not in text  # no links into folded sections
+    assert "8-bit version](" in cards["fp16"]  # float16 card points to the 8-bit default

@@ -163,7 +163,7 @@ def quantised_section(spec: ModelSpec, ctx: dict) -> str:
                          f"WER points against float16, and no more loops or hangs.")
     if not lines:
         return "Not made for this model.\n"
-    return ("Both were quantised from this one and run on the same benchmark:\n\n"
+    return ("Both were quantised from the float16 conversion and run on the same benchmark:\n\n"
             + "\n".join(lines) + "\n")
 
 
@@ -266,8 +266,8 @@ def quantized_speed(ctx: dict, variant: str) -> str:
     if not q or not f:
         return ""
     less = 100 * (1 - q["transcribe_seconds"] / f["transcribe_seconds"])
-    return (f"**Speed.** In one back-to-back session on {sp['clips']} clips, it took "
-            f"{less:.0f}% less time than float16 (real-time factor {q['rtf']:.3f} against "
+    return (f"**Speed.** In one back-to-back session on {sp['clips']} clips, the 8-bit version "
+            f"took {less:.0f}% less time than float16 (real-time factor {q['rtf']:.3f} against "
             f"{f['rtf']:.3f}; median {q['seconds_median']:.2f} s against "
             f"{f['seconds_median']:.2f} s per clip), with a peak of "
             f"{q.get('memory_peak_gb', 0):.2f} GB of memory against "
@@ -299,27 +299,153 @@ def render(template: str, ctx: dict, note_texts: dict[str, str]) -> str:
     return text
 
 
+SPEED_NAMES = ("fp16", "8bit")
+
+
+def speed_session(summary: dict, needed: list[str]) -> dict:
+    """The newest speed session that timed every run in `needed` (so a card never mixes
+    sessions)."""
+    for _, sess in sorted(summary.get("speed", {}).items(), reverse=True):
+        if all(n in sess["runs"] for n in needed):
+            return sess
+    raise SystemExit(f"no speed session timed all of {needed}")
+
+
+def released(summary: dict, size: str, variant: str) -> bool:
+    if variant == "fp16":
+        return f"{size}-fp16-stable" in summary["runs"]
+    g = summary.get("gate", {}).get(f"{size}-{variant}-stable")
+    return bool(g and g["pass"])
+
+
+def variant_context(spec: ModelSpec, ctx: dict, variant: str) -> dict:
+    """What the top of one card says: headline, the opening lines and the at-a-glance table."""
+    summary, m, size = ctx["summary"], ctx["m"], spec.size
+    run = ctx["fp16"] if variant == "fp16" else ctx[f"q{variant[0]}"]
+    repo = spec.release_repo(variant)
+    other = ctx.get("other")
+    rows = [(size, "8bit"), (size, "fp16")]
+    if other:
+        rows.append((other["size"], "8bit" if released(summary, other["size"], "8bit")
+                     else "fp16"))
+    rows = [(sz, v) for sz, v in rows if released(summary, sz, v)]
+    names = [f"{sz}-{v}-stable" for sz, v in rows] + ["turbo-stable"]
+    sess = speed_session(summary, names)
+    date = (sess.get("manifest") or {}).get("date", "")
+    fp, q8 = summary["runs"][f"{size}-fp16-stable"], summary["runs"].get(f"{size}-8bit-stable")
+    faster = (sess["time_ratio"][f"{size}-fp16-stable"][f"{size}-8bit-stable"]
+              if q8 and released(summary, size, "8bit") else None)
+
+    def link(sz: str, v: str) -> str:
+        r = f"{HF_USER}/{config.specs_for(m['lang'])[sz].release_repo(v)}"
+        return f"https://huggingface.co/{r}"
+
+    table = ["| | Size | Time per clip (median) | Word errors per 100 words |", "|---|---|---|---|"]
+    for sz, v in rows:
+        r, t = summary["runs"][f"{sz}-{v}-stable"], sess["runs"][f"{sz}-{v}-stable"]
+        label = f"{sz.capitalize()}, {'8-bit' if v == '8bit' else 'float16'}"
+        cells = [f"{r['weights_gb']:.2f} GB", f"{t['seconds_median']:.2f} s", f"{r['wer']:.2f}"]
+        if sz == size and v == variant:
+            table.append(f"| **{label} (this one)** | " + " | ".join(f"**{c}**" for c in cells)
+                         + " |")
+        else:
+            table.append(f"| [{label}]({link(sz, v)}) | " + " | ".join(cells) + " |")
+    tr, tt = summary["runs"]["turbo-stable"], sess["runs"]["turbo-stable"]
+    table.append(f"| [whisper-large-v3-turbo](https://huggingface.co/mlx-community/"
+                 f"whisper-large-v3-turbo) | {tr['weights_gb']:.2f} GB | "
+                 f"{tt['seconds_median']:.2f} s | {tr['wer']:.2f} |")
+    table += ["", f"Error rates are from {fp['clips']:,} clips of everyday {m['display']} "
+              "speech (IndicVoices), none of it in the model's training data; lower is better. "
+              f"Times are medians from one session of {sess['clips']} clips on an M5 Mac "
+              f"({date}). The rates are high because most clips are casual talk, so compare "
+              "the rows rather than reading one number on its own."]
+
+    def half(a: float, b: float) -> str:
+        r = a / b
+        return "about half the size of" if 0.45 <= r <= 0.6 else f"{100 * r:.0f}% of the size of"
+
+    disp = m["display"]
+    if variant == "fp16":
+        headline = (f"{disp} speech-to-text that runs on your Mac, offline. This is the float16 "
+                    f"version, {fp['weights_gb']:.2f} GB.")
+        if faster:
+            headline += (f" The [8-bit version]({link(size, '8bit')}) is "
+                         f"{half(q8['weights_gb'], fp['weights_gb'])} this one and "
+                         f"{faster:.2f}× as fast, with the same accuracy, so most people will "
+                         "want that one.")
+        kind = "MLX conversion"
+        did = ("I converted it to MLX, checked that it gives the same transcripts as the "
+               f"original, and tested it on {disp} speech that wasn't in its training data.")
+        tags = ""
+    else:
+        bits = config.QUANTISED[variant]
+        headline = (f"{disp} speech-to-text that runs on your Mac, offline. It's "
+                    f"{run['weights_gb']:.2f} GB, {half(run['weights_gb'], fp['weights_gb'])} "
+                    f"the float16 version and {faster:.2f}× as fast, with the same accuracy.")
+        kind = f"{bits}-bit MLX conversion"
+        did = (f"I converted it to MLX, quantised it, and tested it on {disp} speech that "
+               "wasn't in its training data.")
+        tags = f"- {bits}-bit\n- int{bits}\n"
+    intro = "The evidence behind the numbers above."
+    if variant != "fp16":
+        intro += (" These sections cover the float16 version unless they say "
+                  f"{config.QUANTISED[variant]}-bit.")
+    return {"details_intro": intro,
+            "repo": repo, "repo_id": f"{HF_USER}/{repo}", "run": run, "headline": headline,
+            "kind": kind, "did": did, "extra_tags": tags, "glance": "\n".join(table)}
+
+
+def fold(md: str) -> str:
+    """Each `## Title` section becomes a closed <details> block; Credits stays open."""
+    parts = re.split(r"(?m)^## (.+)$", md)
+    out = [parts[0].strip("\n")] if parts[0].strip() else []
+    for title, body in zip(parts[1::2], parts[2::2], strict=True):
+        body = body.strip("\n")
+        if title.startswith("Credits"):
+            out.append(f"## {title}\n\n{body}")
+        else:
+            out.append(f"<details>\n<summary><b>{title}</b></summary>\n\n{body}\n\n</details>")
+    return "\n\n".join(out) + "\n"
+
+
+def esc(t: str) -> str:
+    """Generated text is put in like a note, so its literal braces are doubled."""
+    return t.replace("{", "{{").replace("}", "}}")
+
+
+FLOAT16_LABELS = [("**This model, recommended settings**", "**Float16, recommended settings**"),
+                  ("| This model, float16 |", "| Float16 |"),
+                  ("| This model, 8-bit |", "| 8-bit |"),
+                  ("| This model, 4-bit", "| 4-bit"), ("| This model |", "| Float16 |"),
+                  ("| This model, mlx-whisper", "| Float16, mlx-whisper")]
+
+
+def render_top(spec: ModelSpec, ctx: dict, variant: str, note_texts: dict[str, str],
+               rest: str, cards: Path = CARDS) -> str:
+    v = variant_context(spec, ctx, variant)
+    if variant != "fp16":  # on a quantised card, "this model" in the evidence would mislead
+        for a, b in FLOAT16_LABELS:
+            rest = rest.replace(a, b)
+    notes_v = {**note_texts, "glance": esc(v["glance"]), "rest": esc(rest)}
+    return render((cards / "card.template.md").read_text(), {**ctx, "v": v}, notes_v)
+
+
 def render_cards(spec: ModelSpec, cards: Path = CARDS) -> dict[str, str]:
     """{variant: card text} for the float16 card and every quantised variant that passed."""
     ctx = context(spec)
     note_texts = notes(cards / "notes" / f"{spec.key}.md")
-    # Generated text is put in like a note, so its literal braces are doubled.
-    def esc(t: str) -> str:
-        return t.replace("{", "{{").replace("}", "}}")
-
     note_texts["quantised"] = esc(quantised_section(spec, ctx))
+    note_texts["quantized_speed"] = esc(quantized_speed(ctx, "8bit"))
     note_texts["main_table"] = esc(main_table(spec, ctx))
     note_texts["breakdown"] = esc(breakdown(ctx))
     extra = note_texts.get("speed_extra", "")
     note_texts["speed"] = esc(speed_table(spec, ctx)) + (f"\n\n{extra}" if extra else "")
-    out = {"fp16": render((cards / "model.template.md").read_text(), ctx, note_texts)}
-    for variant, bits in config.QUANTISED.items():
+    evidence = fold(render((cards / "evidence.template.md").read_text(), ctx, note_texts))
+    out = {"fp16": render_top(spec, ctx, "fp16", note_texts, evidence, cards)}
+    for variant in config.QUANTISED:
         g = ctx.get(f"gate{variant[0]}")
         if g and g["pass"]:
-            qctx = {**ctx, "bits": bits, "q": ctx[f"q{variant[0]}"], "g": g,
-                    "qrepo": spec.release_repo(variant)}
-            qnotes = {**note_texts, "quantized_speed": esc(quantized_speed(ctx, variant))}
-            out[variant] = render((cards / "quantized.template.md").read_text(), qctx, qnotes)
+            out[variant] = render_top(spec, ctx, variant, note_texts, evidence, cards)
     return out
 
 

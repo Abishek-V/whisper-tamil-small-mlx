@@ -1,99 +1,4 @@
----
-license: {m[licence]}
-language:
-- {m[code]}
-base_model: {m[source]}
-base_model_relation: quantized
-pipeline_tag: automatic-speech-recognition
-library_name: mlx
-tags:
-- mlx
-- whisper
-- {m[lang]}
-- apple-silicon
-- whisper-{m[size]}
-model-index:
-- name: {m[repo]}
-  results:
-  - task:
-      type: automatic-speech-recognition
-      name: Automatic Speech Recognition
-    dataset:
-      name: IndicVoices ({m[display]}, validation split)
-      type: ai4bharat/IndicVoices
-      config: {m[lang]}
-      split: valid
-    metrics:
-    - type: wer
-      value: {fp16[wer]:.2f}
-      name: WER (normalized reference; see the card for settings)
-    - type: cer
-      value: {fp16[cer]:.2f}
-      name: CER
----
-
-# {m[repo]}
-
-<!--NOTE:hook-->
-
-**The model is {m[author]}'s** ({m[lab]}): its training and its accuracy are theirs. This repo
-is just an MLX conversion of [{m[source]}]({m[source_url]}): same weights (cast to float16), no retraining.
-
-<!--NOTE:intro-->
-
-## Why use this version
-
-<!--NOTE:why-->
-
-## Use
-
-```sh
-pip install mlx-whisper   # also needs ffmpeg to read audio files
-```
-
-```python
-import mlx_whisper
-from mlx_whisper.audio import SAMPLE_RATE, load_audio
-
-audio = load_audio("clip.wav")  # any format ffmpeg reads; 16 kHz mono
-seconds = len(audio) / SAMPLE_RATE
-text = mlx_whisper.transcribe(
-    audio,
-    path_or_hf_repo="{m[repo_id]}",
-    language="{m[code]}",
-    temperature=0.0,                  # one greedy pass
-    condition_on_previous_text=False,
-    sample_len=min(445, int(24 + {m[tps]} * min(seconds, 30))),  # token cap per 30 s window
-)["text"]
-```
-
-The three extra settings matter: [here's why](#recommended-settings-explained).
-
-**Audio:** any format ffmpeg reads (on a Mac: `brew install ffmpeg`). Tested on clips of up to
-30 seconds.
-
-**Hardware:** a Mac with Apple Silicon. Tested on an M5 with 24 GB. While it runs, the float16
-model uses about {fp16[mlx_peak_gb]:.1f} GB of memory.
-
-| | |
-|---|---|
-| Size | {fp16[weights_gb]:.2f} GB, float16 ({m[params_m]}M parameters) |
-| Runs with | [mlx-whisper](https://pypi.org/project/mlx-whisper/) (tested with 0.4.3, MLX 0.33.0) |
-| Licence | Apache-2.0, the same as the original |
-| Code, scripts and per-clip results | [{m[github]}]({m[github]}) |
-
-## Is it right for you?
-
-<!--NOTE:fit-->
-
-<!--NOTE:sizes-->
-
----
-
-*The rest of this card is the evidence: how the settings work, the full benchmark, and how
-closely the conversion matches the original.*
-
-## Recommended settings, explained
+## Why these settings
 
 A plain `mlx_whisper.transcribe("clip.wav", path_or_hf_repo=..., language="{m[code]}")` works
 too, but the three extra settings matter:
@@ -124,12 +29,23 @@ the rare runaway loop, and it changes little: it moved WER from
 {fp16[raw_without_cleanup][wer]:.2f} to {fp16[wer]:.2f}.
 
 Load the model through mlx-whisper (`transcribe` or `load_models.load_model`). The weights file
-holds one extra entry, the encoder's trained position table
-([why](#technical-notes)), and mlx-whisper 0.4.3 loads it.
+holds one extra entry, the encoder's trained position table (see "Is it the same as the
+original?" below for why), and mlx-whisper 0.4.3 loads it.
 
-## Smaller versions
+## The 8-bit and 4-bit versions
 
 <!--NOTE:quantised-->
+
+| | WER | CER | WER (verbatim) | Loops | Hangs |
+|---|---|---|---|---|---|
+| float16 | {fp16[wer]:.2f} | {fp16[cer]:.2f} | {fp16[wer_verbatim]:.2f} | {fp16[loops]} | {fp16[hangs]} |
+| 8-bit | {q8[wer]:.2f} | {q8[cer]:.2f} | {q8[wer_verbatim]:.2f} | {q8[loops]} | {q8[hangs]} |
+
+The 95% intervals come from a paired bootstrap that resamples speakers. Quantisation: group size
+64, every Linear and Embedding layer, made with MLX's `nn.quantize` from the float16
+conversion; the encoder's position table stays float16.
+
+<!--NOTE:quantized_speed-->
 
 ## Benchmark: IndicVoices {m[display]}
 
@@ -159,8 +75,8 @@ the original's list of training data.
 
 <sub>WER and CER in %, lower is better. **Loop:** the output repeats a 1–4 word phrase 4 or more
 times in a row (when the reference doesn't), or its decode ran into the token cap. **Hang:** one
-clip took more than 10 s. Speeds are in [Speed and memory](#speed-and-memory), all measured in
-one session.</sub>
+clip took more than 10 s. Speeds are under "Speed and memory", all measured in one
+session.</sub>
 
 <!--NOTE:why_high-->
 
@@ -183,15 +99,15 @@ one session.</sub>
 
 <!--NOTE:breakdown-->
 
-### Where it falls short
+## Where it falls short
 
 <!--NOTE:weak-->
 
-### Speed and memory
+## Speed and memory
 
 <!--NOTE:speed-->
 
-## Is it the same model?
+## Is it the same as the original?
 
 The original was run in transformers (float32, on the Mac's GPU through MPS) on a stratified
 sample of {parity[clips]} IndicVoices clips. Both models got the same input (mlx-whisper's
@@ -222,10 +138,7 @@ log-mel), greedy decoding and the same suppressed tokens (from {m[base]}'s gener
   [`{m[revision_short]}`]({m[source_url]}/tree/{m[revision]}), gives this file. The SHA-256 of
   `weights.safetensors` is `{fp16[weights_sha256]}`.
 
-### Technical notes
-
-<details>
-<summary>The position table and the quantised versions</summary>
+### The position table and the quantised versions
 
 - **Why the trained position table is kept.** mlx-whisper normally computes the encoder's
   positions as sinusoids, as OpenAI's Whisper does. This model's stored table differs from them
@@ -243,9 +156,7 @@ log-mel), greedy decoding and the same suppressed tokens (from {m[base]}'s gener
   {numeric[inputs][zero][mlx-8bit][top1_agreement_pct]:.2f}% of positions, and the 4-bit at
   {numeric[inputs][zero][mlx-4bit][top1_agreement_pct]:.2f}%.
 
-</details>
-
-## What was changed
+## What I changed
 
 Starting from the original `pytorch_model.bin`:
 
@@ -272,7 +183,7 @@ Nothing else: same architecture, same tokenizer, no further training. The script
   AI4Bharat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Javed et al.,
   *IndicVoices: Towards building an Inclusive Multilingual Speech Dataset for Indian Languages*,
   Findings of ACL 2024.
-- **This conversion:** Apache-2.0 (the licence text is in this repo's `LICENSE` file). If you
+- **My conversion:** Apache-2.0 (the licence text is in this repo's `LICENSE` file). If you
   use the model, please credit and cite the original authors above.
 
 ```bibtex
