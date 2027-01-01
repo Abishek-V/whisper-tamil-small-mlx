@@ -1,0 +1,6 @@
+# General-purpose models every language is compared with (MLX weights, pinned).
+[turbo]
+repo = "mlx-community/whisper-large-v3-turbo"
+revision = "a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb"
+label = "whisper-large-v3-turbo"
+url = "https://huggingface.co/mlx-community/whisper-large-v3-turbo"

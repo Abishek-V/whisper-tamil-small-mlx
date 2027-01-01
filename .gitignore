@@ -1,0 +1,19 @@
+# Local only
+CLAUDE.md
+JOURNAL.md
+DECISIONS.md
+PLAN.md
+PROGRESS.md
+
+# Environment and large files
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+models/
+release/
+logs/
+scratchpad/
+*.wav
+.pytest_cache/
+.ruff_cache/

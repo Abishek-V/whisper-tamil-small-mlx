@@ -1,0 +1,14 @@
+# vasista22/whisper-tamil-medium, already published from ../whisper-tamil-mlx as
+# abysss2/whisper-tamil-medium-mlx and -8bit. Here only for comparisons and the regression check.
+language = "tamil"
+size = "medium"
+source = "vasista22/whisper-tamil-medium"
+revision = "f50aae83b70d1262635aabb869cb0a9ac0a3b8dd"
+author = "Vasista Sai Lodagala"
+lab = "Speech Lab, IIT Madras"
+licence = "apache-2.0"
+base = "openai/whisper-medium"
+base_revision = "abdf7c39ab9d0397620ccaea8974cc764cd0953e"
+release_name = "whisper-tamil-medium-mlx"
+compare_with = ["small", "turbo"]
+release = false
