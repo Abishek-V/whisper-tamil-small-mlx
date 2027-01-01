@@ -17,7 +17,7 @@ It is the smaller sibling of [{other[repo_id]}](https://huggingface.co/{other[re
 as fast, with more errors.
 
 ## why
-- **The same output as the original, faster.** On {parity[clips]} test clips it gave the same
+- **It matches the original, and runs faster.** On {parity[clips]} test clips it gave the same
   transcript as the original on {parity[identical_outputs]}, with the same accuracy (WER
   {parity[mlx_fp16][wer]:.2f} against {parity[pytorch_fp32][wer]:.2f}). On the same Mac it ran
   {speed[orig_over_fp16]:.1f}× faster.
@@ -87,11 +87,12 @@ speaker's clips aren't independent.
 - **Made-up news sentences on short clips.** Of its {fp16[loops]} loops,
   {fp16[loops_by_duration][<2 s]} are on clips under 2 s. On many of them it starts a sentence
   in the style of a news bulletin, such as "இதனையடுத்து…" ("Following this…") or "இது தொடர்பாக…"
-  ("In this regard…"), that nobody said, and runs until the token cap stops it. Some outputs
-  even start with an editor's note, "சவுண்ட் பைட் … முப்பத்து ஏழு செகண்ட்ஸ்" ("sound bite …
-  thirty-seven seconds"). This probably comes from the radio news bulletins in its training
-  data (Shrutilipi). The medium model loops on {other[run][loops_by_duration][<2 s]} clips under
-  2 s.
+  ("In this regard…"), that nobody said, and runs until the token cap stops it. This probably
+  comes from the radio news bulletins in its training data (Shrutilipi). The medium model loops
+  on {other[run][loops_by_duration][<2 s]} clips under 2 s.
+- **News-desk notes.** On a few longer clips, the output starts with an editor's note such as
+  "சவுண்ட் பைட் … முப்பத்து ஏழு செகண்ட்ஸ்" ("sound bite … thirty-seven seconds") before the
+  real speech, likely from the same source.
 - **It writes what it hears, not the written form:** "நீங்க" where the reference has "நீங்கள்".
   Against the `verbatim` reference, which keeps spoken forms, WER is {fp16[wer_verbatim]:.2f}.
 - **English words come out in Tamil script** ("ஸ்கூல்", not "school"), as in the reference.

@@ -1,0 +1,130 @@
+{
+  "clips": 500,
+  "device": "mps",
+  "reference": "normalized (teacher-forced)",
+  "model": "vasista22/whisper-tamil-small@ac0d71cd70d4c66aec7126996cd9e56e97e698b7",
+  "inputs": {
+    "zero": {
+      "mlx-fp32": {
+        "positions": 43299,
+        "ref_nll_per_token": 0.74263,
+        "top1_agreement_pct": 99.843,
+        "mean_kl_nats": 5.2e-05,
+        "max_abs_logit_diff": 1.4066,
+        "encoder_speech_max_abs_diff": 5.641,
+        "encoder_speech_min_cosine": 0.917473,
+        "encoder_padding_max_abs_diff": 7.8004,
+        "encoder_padding_min_cosine": 0.897671
+      },
+      "mlx-fp16": {
+        "positions": 43299,
+        "ref_nll_per_token": 0.74269,
+        "top1_agreement_pct": 99.861,
+        "mean_kl_nats": 3.2e-05,
+        "max_abs_logit_diff": 1.2477,
+        "encoder_speech_max_abs_diff": 2.8898,
+        "encoder_speech_min_cosine": 0.986446,
+        "encoder_padding_max_abs_diff": 3.7302,
+        "encoder_padding_min_cosine": 0.975047
+      },
+      "mlx-8bit": {
+        "positions": 43299,
+        "ref_nll_per_token": 0.74433,
+        "top1_agreement_pct": 99.617,
+        "mean_kl_nats": 0.000236,
+        "max_abs_logit_diff": 1.7914,
+        "encoder_speech_max_abs_diff": 6.8838,
+        "encoder_speech_min_cosine": 0.951447,
+        "encoder_padding_max_abs_diff": 11.9206,
+        "encoder_padding_min_cosine": 0.776122
+      },
+      "mlx-4bit": {
+        "positions": 43299,
+        "ref_nll_per_token": 0.76663,
+        "top1_agreement_pct": 94.75,
+        "mean_kl_nats": 0.052598,
+        "max_abs_logit_diff": 15.8304,
+        "encoder_speech_max_abs_diff": 34.8048,
+        "encoder_speech_min_cosine": -0.324803,
+        "encoder_padding_max_abs_diff": 38.4346,
+        "encoder_padding_min_cosine": -0.209385
+      },
+      "mlx-fp16-sinusoid": {
+        "positions": 43299,
+        "ref_nll_per_token": 0.74053,
+        "top1_agreement_pct": 99.473,
+        "mean_kl_nats": 0.000587,
+        "max_abs_logit_diff": 3.2209,
+        "encoder_speech_max_abs_diff": 35.4739,
+        "encoder_speech_min_cosine": -0.320123,
+        "encoder_padding_max_abs_diff": 39.9341,
+        "encoder_padding_min_cosine": -0.533181
+      },
+      "pytorch-fp32": {
+        "positions": 43299,
+        "ref_nll_per_token": 0.74272
+      }
+    },
+    "silence": {
+      "mlx-fp32": {
+        "positions": 43299,
+        "ref_nll_per_token": 0.74564,
+        "top1_agreement_pct": 99.882,
+        "mean_kl_nats": 6.1e-05,
+        "max_abs_logit_diff": 1.6951,
+        "encoder_speech_max_abs_diff": 7.1233,
+        "encoder_speech_min_cosine": 0.916375,
+        "encoder_padding_max_abs_diff": 5.7489,
+        "encoder_padding_min_cosine": 0.947494
+      },
+      "mlx-fp16": {
+        "positions": 43299,
+        "ref_nll_per_token": 0.74562,
+        "top1_agreement_pct": 99.882,
+        "mean_kl_nats": 3.5e-05,
+        "max_abs_logit_diff": 1.7338,
+        "encoder_speech_max_abs_diff": 3.0367,
+        "encoder_speech_min_cosine": 0.990036,
+        "encoder_padding_max_abs_diff": 4.433,
+        "encoder_padding_min_cosine": 0.963398
+      },
+      "mlx-8bit": {
+        "positions": 43299,
+        "ref_nll_per_token": 0.74732,
+        "top1_agreement_pct": 99.665,
+        "mean_kl_nats": 0.000257,
+        "max_abs_logit_diff": 1.9979,
+        "encoder_speech_max_abs_diff": 6.4767,
+        "encoder_speech_min_cosine": 0.90371,
+        "encoder_padding_max_abs_diff": 8.4481,
+        "encoder_padding_min_cosine": 0.895327
+      },
+      "mlx-4bit": {
+        "positions": 43299,
+        "ref_nll_per_token": 0.775,
+        "top1_agreement_pct": 94.716,
+        "mean_kl_nats": 0.054543,
+        "max_abs_logit_diff": 16.2496,
+        "encoder_speech_max_abs_diff": 29.4038,
+        "encoder_speech_min_cosine": -0.283603,
+        "encoder_padding_max_abs_diff": 36.8039,
+        "encoder_padding_min_cosine": -0.079724
+      },
+      "mlx-fp16-sinusoid": {
+        "positions": 43299,
+        "ref_nll_per_token": 0.74121,
+        "top1_agreement_pct": 99.455,
+        "mean_kl_nats": 0.001084,
+        "max_abs_logit_diff": 11.1249,
+        "encoder_speech_max_abs_diff": 22.4628,
+        "encoder_speech_min_cosine": -0.2126,
+        "encoder_padding_max_abs_diff": 37.4054,
+        "encoder_padding_min_cosine": -0.426324
+      },
+      "pytorch-fp32": {
+        "positions": 43299,
+        "ref_nll_per_token": 0.74576
+      }
+    }
+  }
+}

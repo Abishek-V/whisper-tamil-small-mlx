@@ -1238,6 +1238,52 @@
         "torch": "2.16.0",
         "transformers": "5.27.1"
       }
+    },
+    "small": {
+      "clips": 500,
+      "pytorch_fp32": {
+        "wer": 62.64,
+        "cer": 28.83,
+        "loops": 12
+      },
+      "mlx_fp16": {
+        "wer": 62.65,
+        "cer": 28.87,
+        "loops": 11
+      },
+      "pytorch_fp32_raw_wer": 62.96,
+      "mlx_fp16_raw_wer": 62.98,
+      "identical_outputs": 472,
+      "mlx_minus_pytorch": {
+        "diff_points": 0.02,
+        "diff_points_exact": 0.016181229773462782,
+        "ci95": [
+          -0.12,
+          0.15
+        ],
+        "speakers": 240
+      },
+      "meta": {
+        "model": "vasista22/whisper-tamil-small@ac0d71cd70d4c66aec7126996cd9e56e97e698b7",
+        "framework": "transformers",
+        "dtype": "float32",
+        "generation_config": "openai/whisper-small@973afd24965f72e36ca33b3055d56a652f456b4d",
+        "input": "mlx-whisper log-mel",
+        "language": "ta",
+        "warmup": false,
+        "pad_to_30s": false,
+        "device": "mps",
+        "started": "2027-01-01T02:24:58+00:00",
+        "finished": "2027-01-01T02:33:26+00:00",
+        "clips": 500,
+        "transcribe_seconds": 507.77,
+        "audio_seconds": 2771.5,
+        "mps_current_allocated_max_gb": 0.972,
+        "mps_driver_allocated_max_gb": 3.235,
+        "process_max_rss_gb": 1.89,
+        "torch": "2.16.0",
+        "transformers": "5.27.1"
+      }
     }
   },
   "sample500": {
@@ -1364,5 +1410,192 @@
       }
     }
   },
-  "speed": {}
+  "speed": {
+    "small": {
+      "clips": 500,
+      "runs": {
+        "medium-8bit-stable": {
+          "transcribe_seconds": 445.2,
+          "audio_seconds": 2771.5,
+          "rtf": 0.1606,
+          "seconds_median": 0.757,
+          "seconds_p95": 2.004,
+          "seconds_max": 3.678,
+          "hangs": 0,
+          "memory_peak_gb": 1.518,
+          "started": "2027-01-01T03:09:48+00:00",
+          "thermal": [
+            "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded",
+            "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded"
+          ],
+          "identical_to_full_run": 500
+        },
+        "medium-fp16-stable": {
+          "transcribe_seconds": 550.4,
+          "audio_seconds": 2771.5,
+          "rtf": 0.1986,
+          "seconds_median": 0.909,
+          "seconds_p95": 2.585,
+          "seconds_max": 4.869,
+          "hangs": 0,
+          "memory_peak_gb": 2.228,
+          "started": "2027-01-01T03:00:34+00:00",
+          "thermal": [
+            "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded",
+            "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded"
+          ],
+          "identical_to_full_run": 500
+        },
+        "small-4bit-stable": {
+          "transcribe_seconds": 142.6,
+          "audio_seconds": 2771.5,
+          "rtf": 0.0515,
+          "seconds_median": 0.246,
+          "seconds_p95": 0.651,
+          "seconds_max": 1.225,
+          "hangs": 0,
+          "memory_peak_gb": 0.971,
+          "started": "2027-01-01T02:58:08+00:00",
+          "thermal": [
+            "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded",
+            "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded"
+          ],
+          "identical_to_full_run": 500
+        },
+        "small-8bit-stable": {
+          "transcribe_seconds": 168.1,
+          "audio_seconds": 2771.5,
+          "rtf": 0.0607,
+          "seconds_median": 0.287,
+          "seconds_p95": 0.787,
+          "seconds_max": 1.703,
+          "hangs": 0,
+          "memory_peak_gb": 1.054,
+          "started": "2027-01-01T02:55:17+00:00",
+          "thermal": [
+            "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded",
+            "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded"
+          ],
+          "identical_to_full_run": 500
+        },
+        "small-fp16-stable": {
+          "transcribe_seconds": 211.2,
+          "audio_seconds": 2771.5,
+          "rtf": 0.0762,
+          "seconds_median": 0.349,
+          "seconds_p95": 1.011,
+          "seconds_max": 1.844,
+          "hangs": 0,
+          "memory_peak_gb": 1.227,
+          "started": "2027-01-01T02:51:43+00:00",
+          "thermal": [
+            "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded",
+            "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded"
+          ],
+          "identical_to_full_run": 500
+        },
+        "small-pytorch-fp32": {
+          "transcribe_seconds": 500.2,
+          "audio_seconds": 2771.5,
+          "rtf": 0.1805,
+          "seconds_median": 0.896,
+          "seconds_p95": 1.961,
+          "seconds_max": 3.542,
+          "hangs": 0,
+          "memory_peak_gb": 0.972,
+          "memory_held_gb": 3.235,
+          "started": "2027-01-01T03:24:41+00:00",
+          "identical_text_to_mlx_fp16": 472
+        },
+        "turbo-stable": {
+          "transcribe_seconds": 437.6,
+          "audio_seconds": 2771.5,
+          "rtf": 0.1579,
+          "seconds_median": 0.735,
+          "seconds_p95": 1.843,
+          "seconds_max": 4.094,
+          "hangs": 0,
+          "memory_peak_gb": 2.19,
+          "started": "2027-01-01T03:17:17+00:00",
+          "thermal": [
+            "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded",
+            "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded"
+          ],
+          "identical_to_full_run": 500
+        }
+      },
+      "time_ratio": {
+        "medium-8bit-stable": {
+          "medium-fp16-stable": 0.809,
+          "small-4bit-stable": 3.122,
+          "small-8bit-stable": 2.648,
+          "small-fp16-stable": 2.108,
+          "small-pytorch-fp32": 0.89,
+          "turbo-stable": 1.017
+        },
+        "medium-fp16-stable": {
+          "medium-8bit-stable": 1.236,
+          "small-4bit-stable": 3.86,
+          "small-8bit-stable": 3.274,
+          "small-fp16-stable": 2.606,
+          "small-pytorch-fp32": 1.1,
+          "turbo-stable": 1.258
+        },
+        "small-4bit-stable": {
+          "medium-8bit-stable": 0.32,
+          "medium-fp16-stable": 0.259,
+          "small-8bit-stable": 0.848,
+          "small-fp16-stable": 0.675,
+          "small-pytorch-fp32": 0.285,
+          "turbo-stable": 0.326
+        },
+        "small-8bit-stable": {
+          "medium-8bit-stable": 0.378,
+          "medium-fp16-stable": 0.305,
+          "small-4bit-stable": 1.179,
+          "small-fp16-stable": 0.796,
+          "small-pytorch-fp32": 0.336,
+          "turbo-stable": 0.384
+        },
+        "small-fp16-stable": {
+          "medium-8bit-stable": 0.474,
+          "medium-fp16-stable": 0.384,
+          "small-4bit-stable": 1.481,
+          "small-8bit-stable": 1.256,
+          "small-pytorch-fp32": 0.422,
+          "turbo-stable": 0.483
+        },
+        "small-pytorch-fp32": {
+          "medium-8bit-stable": 1.124,
+          "medium-fp16-stable": 0.909,
+          "small-4bit-stable": 3.508,
+          "small-8bit-stable": 2.976,
+          "small-fp16-stable": 2.368,
+          "turbo-stable": 1.143
+        },
+        "turbo-stable": {
+          "medium-8bit-stable": 0.983,
+          "medium-fp16-stable": 0.795,
+          "small-4bit-stable": 3.069,
+          "small-8bit-stable": 2.603,
+          "small-fp16-stable": 2.072,
+          "small-pytorch-fp32": 0.875
+        }
+      },
+      "manifest": {
+        "runs": [
+          "small-fp16-stable",
+          "small-8bit-stable",
+          "small-4bit-stable",
+          "medium-fp16-stable",
+          "medium-8bit-stable",
+          "turbo-stable",
+          "small-pytorch-fp32"
+        ],
+        "date": "2027-01-01",
+        "started": "2027-01-01T08:21:42",
+        "clips": 500
+      }
+    }
+  }
 }

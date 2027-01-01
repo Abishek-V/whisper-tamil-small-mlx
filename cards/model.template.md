@@ -37,7 +37,7 @@ model-index:
 <!--NOTE:hook-->
 
 **The model is {m[author]}'s** ({m[lab]}): its training and its accuracy are theirs. This repo
-is just an MLX conversion of [{m[source]}]({m[source_url]}): same weights, no retraining.
+is just an MLX conversion of [{m[source]}]({m[source_url]}): same weights (cast to float16), no retraining.
 
 <!--NOTE:intro-->
 
@@ -103,7 +103,7 @@ too, but the three extra settings matter:
   of the benchmark, default decoding redid {dflt[run][fallback_clips]} clips. The retry made
   {dflt[fallback_vs_stable][more_errors]} of them worse and
   {dflt[fallback_vs_stable][fewer_errors]} better, and the slowest clip took
-  {dflt[run][seconds_max]:.1f} s ({dflt[run][hangs]} took more than 10 s). Overall, WER on those clips was
+  {dflt[run][seconds_max]:.1f} s (clips over 10 s: {dflt[run][hangs]}). Overall, WER on those clips was
   {dflt[run][wer]:.2f} with default decoding against {dflt[stable][wer]:.2f} with the
   recommended settings ({dflt[minus_stable][diff_points]:+.2f} points, 95% CI
   {dflt[minus_stable][ci95][0]:+.2f} to {dflt[minus_stable][ci95][1]:+.2f}).
@@ -120,7 +120,7 @@ too, but the three extra settings matter:
 The benchmark also runs each output through a small cleanup, `clean_transcript` in the GitHub
 repo's `decoding.py`. It cuts a phrase of up to 4 words repeated more than twice in a row down to
 two copies, and drops words in scripts other than {m[display]} and Latin. It's a safety net for
-the rare runaway loop, not an accuracy gain: it moved WER from
+the rare runaway loop, and it changes little: it moved WER from
 {fp16[raw_without_cleanup][wer]:.2f} to {fp16[wer]:.2f}.
 
 Load the model through mlx-whisper (`transcribe` or `load_models.load_model`). The weights file
@@ -203,7 +203,7 @@ log-mel), greedy decoding and the same suppressed tokens (from {m[base]}'s gener
 | Loops | {parity[pytorch_fp32][loops]} | {parity[mlx_fp16][loops]} |
 | Real-time factor | {speed[orig][rtf]:.3f} | **{speed[fp16][rtf]:.3f}** ({speed[orig_over_fp16]:.1f}× faster) |
 | Median / slowest clip (s) | {speed[orig][seconds_median]:.2f} / {speed[orig][seconds_max]:.1f} | {speed[fp16][seconds_median]:.2f} / {speed[fp16][seconds_max]:.1f} |
-| GPU memory in use, peak | {speed[orig][memory_peak_gb]:.2f} GB | {speed[fp16][memory_peak_gb]:.2f} GB |
+| Peak memory (measured differently: see the speed table) | {speed[orig][memory_peak_gb]:.2f} GB | {speed[fp16][memory_peak_gb]:.2f} GB |
 
 - **Accuracy:** the difference is {parity[mlx_minus_pytorch][diff_points]:+.2f} WER points
   (95% CI {parity[mlx_minus_pytorch][ci95][0]:+.2f} to {parity[mlx_minus_pytorch][ci95][1]:+.2f}).

@@ -1,0 +1,14 @@
+{
+  "runs": [
+    "small-fp16-stable",
+    "small-8bit-stable",
+    "small-4bit-stable",
+    "medium-fp16-stable",
+    "medium-8bit-stable",
+    "turbo-stable",
+    "small-pytorch-fp32"
+  ],
+  "date": "2027-01-01",
+  "started": "2027-01-01T08:21:42",
+  "clips": 500
+}

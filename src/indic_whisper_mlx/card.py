@@ -236,7 +236,8 @@ def speed_table(spec: ModelSpec, ctx: dict) -> str:
                   ("orig", "The original (PyTorch, float32)", None)]
     out = [f"One session on {sp['date']}: the same {sp['clips']} clips (a stratified sample of "
            "the benchmark), each model warmed up first, one after another with the GPU to "
-           "itself. Speeds vary by up to about 20% between sessions on the same Mac, so only "
+           "itself. In earlier tests, speeds varied by up to about 20% between sessions on "
+           "this Mac, so only "
            "numbers from one session are compared.", "",
            "| | Weights | Peak memory | Real-time factor | Median s per clip | 95th percentile s |",
            "|---|---|---|---|---|---|"]
@@ -244,14 +245,17 @@ def speed_table(spec: ModelSpec, ctx: dict) -> str:
         t = sp.get(alias)
         if t is None:
             continue
+        gate = ctx["summary"].get("gate", {}).get(run or "")
+        if gate is not None and not gate["pass"]:
+            label += " (not released)"
         w = runs.get(run, {}).get("weights_gb") if run else None
         weights = f"{w:.2f} GB" if w else "—"
         mem = f"{t['memory_peak_gb']:.2f} GB" if t.get("memory_peak_gb") else "—"
         out.append(f"| {label} | {weights} | {mem} | {t['rtf']:.3f} | "
                    f"{t['seconds_median']:.2f} | {t['seconds_p95']:.2f} |")
     out += ["", "<sub>Real-time factor = processing time ÷ audio length (0.1 = 6 s per minute "
-            "of audio). Peak memory: MLX's peak allocation (for PyTorch, tensors in use on the "
-            "GPU).</sub>"]
+            "of audio). Peak memory: MLX's peak allocation; for PyTorch, the tensors in use on the "
+            "GPU, a narrower measure, so the two aren't directly comparable.</sub>"]
     return "\n".join(out)
 
 

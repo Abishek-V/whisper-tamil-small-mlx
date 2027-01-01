@@ -10,6 +10,14 @@ Lab, IIT Madras). This repo converts them to mlx-whisper's format and measures w
 conversion gives you: accuracy, speed, memory and size.
 
 <!-- MODELS -->
+## Models
+
+WER and CER in % on the IndicVoices validation split of each language (lower is better), float16, recommended settings. Real-time factor: processing time ÷ audio length on an Apple M5, from one back-to-back session per language.
+
+| Language | Size | MLX conversion | Original | WER | CER | Real-time factor | Weights | 8-bit |
+|---|---|---|---|---|---|---|---|---|
+| Tamil | small | [abysss2/whisper-tamil-small-mlx](https://huggingface.co/abysss2/whisper-tamil-small-mlx) | [vasista22/whisper-tamil-small](https://huggingface.co/vasista22/whisper-tamil-small) | 62.94 | 28.76 | 0.076 | 0.48 GB | [0.26 GB](https://huggingface.co/abysss2/whisper-tamil-small-mlx-8bit) |
+| Tamil | medium | [abysss2/whisper-tamil-medium-mlx](https://huggingface.co/abysss2/whisper-tamil-medium-mlx) | [vasista22/whisper-tamil-medium](https://huggingface.co/vasista22/whisper-tamil-medium) | 59.38 | 26.07 | 0.199 | 1.53 GB | [0.82 GB](https://huggingface.co/abysss2/whisper-tamil-medium-mlx-8bit) |
 <!-- /MODELS -->
 
 ## What every model goes through

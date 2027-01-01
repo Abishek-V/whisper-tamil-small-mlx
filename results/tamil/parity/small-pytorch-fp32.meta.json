@@ -1,0 +1,21 @@
+{
+  "model": "vasista22/whisper-tamil-small@ac0d71cd70d4c66aec7126996cd9e56e97e698b7",
+  "framework": "transformers",
+  "dtype": "float32",
+  "generation_config": "openai/whisper-small@973afd24965f72e36ca33b3055d56a652f456b4d",
+  "input": "mlx-whisper log-mel",
+  "language": "ta",
+  "warmup": false,
+  "pad_to_30s": false,
+  "device": "mps",
+  "started": "2027-01-01T02:24:58+00:00",
+  "finished": "2027-01-01T02:33:26+00:00",
+  "clips": 500,
+  "transcribe_seconds": 507.77,
+  "audio_seconds": 2771.5,
+  "mps_current_allocated_max_gb": 0.972,
+  "mps_driver_allocated_max_gb": 3.235,
+  "process_max_rss_gb": 1.89,
+  "torch": "2.16.0",
+  "transformers": "5.27.1"
+}

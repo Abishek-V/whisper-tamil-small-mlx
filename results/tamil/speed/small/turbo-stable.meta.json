@@ -1,0 +1,71 @@
+{
+  "sessions": [
+    {
+      "started": "2027-01-01T03:17:17+00:00",
+      "thermal_start": "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded",
+      "clips": 500,
+      "audio_seconds": 2771.5,
+      "transcribe_seconds": 437.56,
+      "load_and_warmup_seconds": 0.91,
+      "finished": "2027-01-01T03:24:36+00:00",
+      "thermal_end": "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded",
+      "argv": [
+        "~/Personal Work/Code/Python/Apps/code/indic-whisper-mlx/src/indic_whisper_mlx/cli.py",
+        "bench",
+        "--baseline",
+        "turbo",
+        "--language",
+        "tamil",
+        "--decode",
+        "stable",
+        "--sample",
+        "--out",
+        "results/tamil/speed/small/turbo-stable.jsonl"
+      ],
+      "mlx_peak_gb": 2.19,
+      "process_max_rss_gb": 2.437
+    }
+  ],
+  "model": "mlx-community/whisper-large-v3-turbo",
+  "revision": "a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
+  "model_path": "~/.cache/huggingface/hub/models--mlx-community--whisper-large-v3-turbo/snapshots/a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
+  "settings": {
+    "weights_sha256": "951ed3fc1203e6a62467abb2144a96ce7eafca8fa77e3704fdb8635ff3e7f8a6",
+    "config": {
+      "n_mels": 128,
+      "n_audio_ctx": 1500,
+      "n_audio_state": 1280,
+      "n_audio_head": 20,
+      "n_audio_layer": 32,
+      "n_vocab": 51866,
+      "n_text_ctx": 448,
+      "n_text_state": 1280,
+      "n_text_head": 20,
+      "n_text_layer": 4,
+      "model_type": "whisper"
+    },
+    "decode": "stable",
+    "decode_options_10s": {
+      "temperature": 0.0,
+      "condition_on_previous_text": false,
+      "sample_len": 274
+    },
+    "decode_options_30s": {
+      "temperature": 0.0,
+      "condition_on_previous_text": false,
+      "sample_len": 445
+    },
+    "pad_to_30s": false,
+    "language": "ta",
+    "mlx-whisper": "0.4.3"
+  },
+  "machine": {
+    "chip": "Apple M5",
+    "memory_gb": 24,
+    "macos": "26.6.2",
+    "python": "3.12.13",
+    "mlx": "0.33.0",
+    "mlx-whisper": "0.4.3",
+    "numpy": "2.5.5"
+  }
+}

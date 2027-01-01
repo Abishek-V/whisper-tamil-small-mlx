@@ -84,12 +84,33 @@ Clips where turbo-stable wrote only Tamil script (4504): turbo-stable WER 88.11,
 
 Identical normalised outputs: 484 of 500. MLX − PyTorch: -0.02 WER points, 95% CI [-0.11, +0.06].
 
+## PyTorch original vs MLX float16, small (500 clips, stratified sample)
+
+| | WER | CER | loops | raw WER |
+|---|---|---|---|---|
+| PyTorch fp32 (transformers) | 62.64 | 28.83 | 12 | 62.96 |
+| MLX fp16 (this conversion) | 62.65 | 28.87 | 11 | 62.98 |
+
+Identical normalised outputs: 472 of 500. MLX − PyTorch: +0.02 WER points, 95% CI [-0.12, +0.15].
+
 ## Extra runs on the 500-clip sample (against the stable run, same clips)
 
 | run | WER | stable WER | Δ (95% CI) | loops | stable loops | hangs | fallback clips |
 |---|---|---|---|---|---|---|---|
 | small-fp16-default | 70.15 | 62.65 | +7.49 [+5.28, +9.86] | 11 | 11 | 0 | 104 |
 | turbo-default | 110.13 | 87.22 | +22.91 [+13.54, +34.06] | 119 | 95 | 141 | 273 |
+
+## Speed session small (500 clips, back to back)
+
+| run | RTF | median s | p95 s | max s | memory peak GB | same text as full run |
+|---|---|---|---|---|---|---|
+| medium-8bit-stable | 0.161 | 0.76 | 2.00 | 3.7 | 1.52 | 500 |
+| medium-fp16-stable | 0.199 | 0.91 | 2.58 | 4.9 | 2.23 | 500 |
+| small-4bit-stable | 0.051 | 0.25 | 0.65 | 1.2 | 0.97 | 500 |
+| small-8bit-stable | 0.061 | 0.29 | 0.79 | 1.7 | 1.05 | 500 |
+| small-fp16-stable | 0.076 | 0.35 | 1.01 | 1.8 | 1.23 | 500 |
+| small-pytorch-fp32 | 0.180 | 0.90 | 1.96 | 3.5 | 0.97 | — |
+| turbo-stable | 0.158 | 0.73 | 1.84 | 4.1 | 2.19 | 500 |
 
 ## Clips with an empty reference (not scored): what each run wrote
 
